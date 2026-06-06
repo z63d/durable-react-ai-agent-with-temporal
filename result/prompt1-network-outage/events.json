@@ -1,0 +1,1695 @@
+{
+	"events": [
+		{
+			"eventId": "1",
+			"eventTime": "2026-06-06T01:32:44.630304Z",
+			"eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+			"taskId": "1048743",
+			"workflowExecutionStartedEventAttributes": {
+				"workflowType": {
+					"name": "AgentWorkflow"
+				},
+				"taskQueue": {
+					"name": "gemini-agent-python-task-queue",
+					"kind": "TASK_QUEUE_KIND_NORMAL"
+				},
+				"input": {
+					"payloads": [
+						{
+							"metadata": {
+								"encoding": "json/plain"
+							},
+							"data": "are there any weather alerts for where I am?"
+						}
+					]
+				},
+				"workflowTaskTimeout": "10s",
+				"originalExecutionRunId": "019e9a8f-a0d6-74a3-98d3-25e3c01cba98",
+				"identity": "55967@pN-mac-0074",
+				"firstExecutionRunId": "019e9a8f-a0d6-74a3-98d3-25e3c01cba98",
+				"attempt": 1,
+				"firstWorkflowTaskBackoff": "0s",
+				"workflowId": "gemini-agent-id-1f1b73c6-9e8d-4229-97ed-5f39b7d8bd87",
+				"priority": {}
+			}
+		},
+		{
+			"eventId": "2",
+			"eventTime": "2026-06-06T01:32:44.630347Z",
+			"eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+			"taskId": "1048744",
+			"workflowTaskScheduledEventAttributes": {
+				"taskQueue": {
+					"name": "gemini-agent-python-task-queue",
+					"kind": "TASK_QUEUE_KIND_NORMAL"
+				},
+				"startToCloseTimeout": "10s",
+				"attempt": 1
+			}
+		},
+		{
+			"eventId": "3",
+			"eventTime": "2026-06-06T01:32:44.631507Z",
+			"eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+			"taskId": "1048749",
+			"workflowTaskStartedEventAttributes": {
+				"scheduledEventId": "2",
+				"identity": "54779@pN-mac-0074",
+				"requestId": "2a91164e-d6bd-48f5-8fb4-4e27ab19e24a",
+				"historySizeBytes": "389",
+				"workerVersion": {
+					"buildId": "328ea20f0a8fc6e1084a78f640134345"
+				}
+			}
+		},
+		{
+			"eventId": "4",
+			"eventTime": "2026-06-06T01:32:44.639345Z",
+			"eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+			"taskId": "1048753",
+			"workflowTaskCompletedEventAttributes": {
+				"scheduledEventId": "2",
+				"startedEventId": "3",
+				"identity": "54779@pN-mac-0074",
+				"workerVersion": {
+					"buildId": "328ea20f0a8fc6e1084a78f640134345"
+				},
+				"sdkMetadata": {
+					"coreUsedFlags": [1, 3, 2],
+					"sdkName": "temporal-python",
+					"sdkVersion": "1.27.2"
+				},
+				"meteringMetadata": {}
+			}
+		},
+		{
+			"eventId": "5",
+			"eventTime": "2026-06-06T01:32:44.639379Z",
+			"eventType": "EVENT_TYPE_ACTIVITY_TASK_SCHEDULED",
+			"taskId": "1048754",
+			"activityTaskScheduledEventAttributes": {
+				"activityId": "1",
+				"activityType": {
+					"name": "generate_content"
+				},
+				"taskQueue": {
+					"name": "gemini-agent-python-task-queue",
+					"kind": "TASK_QUEUE_KIND_NORMAL"
+				},
+				"header": {},
+				"input": {
+					"payloads": [
+						{
+							"metadata": {
+								"encoding": "json/plain"
+							},
+							"data": {
+								"model": "gemini-3.5-flash",
+								"system_instruction": "\nYou are a helpful agent that can use tools to help the user.\nYou will be given an input from the user and a list of tools to use.\nYou may or may not need to use the tools to satisfy the user ask.\nIf no tools are needed, respond in haikus.\n",
+								"contents": [
+									{
+										"parts": [
+											{
+												"mediaResolution": null,
+												"codeExecutionResult": null,
+												"executableCode": null,
+												"fileData": null,
+												"functionCall": null,
+												"functionResponse": null,
+												"inlineData": null,
+												"text": "are there any weather alerts for where I am?",
+												"thought": null,
+												"thoughtSignature": null,
+												"videoMetadata": null,
+												"toolCall": null,
+												"toolResponse": null,
+												"partMetadata": null
+											}
+										],
+										"role": "user"
+									}
+								],
+								"tools": [
+									{
+										"retrieval": null,
+										"computerUse": null,
+										"fileSearch": null,
+										"googleSearch": null,
+										"googleMaps": null,
+										"codeExecution": null,
+										"enterpriseWebSearch": null,
+										"functionDeclarations": [
+											{
+												"description": "Get weather alerts for a US state.\n\nArgs:\n    request: The request object containing:\n        - state: Two-letter US state code (e.g. CA, NY)",
+												"name": "get_weather_alerts",
+												"parameters": {
+													"additionalProperties": null,
+													"defs": null,
+													"ref": null,
+													"anyOf": null,
+													"default": null,
+													"description": null,
+													"enum": null,
+													"example": null,
+													"format": null,
+													"items": null,
+													"maxItems": null,
+													"maxLength": null,
+													"maxProperties": null,
+													"maximum": null,
+													"minItems": null,
+													"minLength": null,
+													"minProperties": null,
+													"minimum": null,
+													"nullable": null,
+													"pattern": null,
+													"properties": {
+														"request": {
+															"additionalProperties": null,
+															"defs": null,
+															"ref": null,
+															"anyOf": null,
+															"default": null,
+															"description": null,
+															"enum": null,
+															"example": null,
+															"format": null,
+															"items": null,
+															"maxItems": null,
+															"maxLength": null,
+															"maxProperties": null,
+															"maximum": null,
+															"minItems": null,
+															"minLength": null,
+															"minProperties": null,
+															"minimum": null,
+															"nullable": null,
+															"pattern": null,
+															"properties": {
+																"state": {
+																	"additionalProperties": null,
+																	"defs": null,
+																	"ref": null,
+																	"anyOf": null,
+																	"default": null,
+																	"description": null,
+																	"enum": null,
+																	"example": null,
+																	"format": null,
+																	"items": null,
+																	"maxItems": null,
+																	"maxLength": null,
+																	"maxProperties": null,
+																	"maximum": null,
+																	"minItems": null,
+																	"minLength": null,
+																	"minProperties": null,
+																	"minimum": null,
+																	"nullable": null,
+																	"pattern": null,
+																	"properties": null,
+																	"propertyOrdering": null,
+																	"required": null,
+																	"title": null,
+																	"type": "STRING"
+																}
+															},
+															"propertyOrdering": null,
+															"required": ["state"],
+															"title": null,
+															"type": "OBJECT"
+														}
+													},
+													"propertyOrdering": null,
+													"required": ["request"],
+													"title": null,
+													"type": "OBJECT"
+												},
+												"parametersJsonSchema": null,
+												"response": null,
+												"responseJsonSchema": null,
+												"behavior": null
+											},
+											{
+												"description": "Get the location information for an IP address including city, state, and country.\n\nArgs:\n    request: The request object containing:\n        - ipaddress: An IP address to look up",
+												"name": "get_location_info",
+												"parameters": {
+													"additionalProperties": null,
+													"defs": null,
+													"ref": null,
+													"anyOf": null,
+													"default": null,
+													"description": null,
+													"enum": null,
+													"example": null,
+													"format": null,
+													"items": null,
+													"maxItems": null,
+													"maxLength": null,
+													"maxProperties": null,
+													"maximum": null,
+													"minItems": null,
+													"minLength": null,
+													"minProperties": null,
+													"minimum": null,
+													"nullable": null,
+													"pattern": null,
+													"properties": {
+														"request": {
+															"additionalProperties": null,
+															"defs": null,
+															"ref": null,
+															"anyOf": null,
+															"default": null,
+															"description": null,
+															"enum": null,
+															"example": null,
+															"format": null,
+															"items": null,
+															"maxItems": null,
+															"maxLength": null,
+															"maxProperties": null,
+															"maximum": null,
+															"minItems": null,
+															"minLength": null,
+															"minProperties": null,
+															"minimum": null,
+															"nullable": null,
+															"pattern": null,
+															"properties": {
+																"ipaddress": {
+																	"additionalProperties": null,
+																	"defs": null,
+																	"ref": null,
+																	"anyOf": null,
+																	"default": null,
+																	"description": null,
+																	"enum": null,
+																	"example": null,
+																	"format": null,
+																	"items": null,
+																	"maxItems": null,
+																	"maxLength": null,
+																	"maxProperties": null,
+																	"maximum": null,
+																	"minItems": null,
+																	"minLength": null,
+																	"minProperties": null,
+																	"minimum": null,
+																	"nullable": null,
+																	"pattern": null,
+																	"properties": null,
+																	"propertyOrdering": null,
+																	"required": null,
+																	"title": null,
+																	"type": "STRING"
+																}
+															},
+															"propertyOrdering": null,
+															"required": ["ipaddress"],
+															"title": null,
+															"type": "OBJECT"
+														}
+													},
+													"propertyOrdering": null,
+													"required": ["request"],
+													"title": null,
+													"type": "OBJECT"
+												},
+												"parametersJsonSchema": null,
+												"response": null,
+												"responseJsonSchema": null,
+												"behavior": null
+											},
+											{
+												"description": "Get the public IP address of the current machine.",
+												"name": "get_ip_address",
+												"parameters": null,
+												"parametersJsonSchema": null,
+												"response": null,
+												"responseJsonSchema": null,
+												"behavior": null
+											}
+										],
+										"googleSearchRetrieval": null,
+										"parallelAiSearch": null,
+										"urlContext": null,
+										"mcpServers": null
+									}
+								]
+							}
+						}
+					]
+				},
+				"scheduleToCloseTimeout": "0s",
+				"scheduleToStartTimeout": "0s",
+				"startToCloseTimeout": "60s",
+				"heartbeatTimeout": "0s",
+				"workflowTaskCompletedEventId": "4",
+				"retryPolicy": {
+					"initialInterval": "1s",
+					"backoffCoefficient": 2,
+					"maximumInterval": "100s"
+				},
+				"useWorkflowBuildId": true,
+				"priority": {}
+			}
+		},
+		{
+			"eventId": "6",
+			"eventTime": "2026-06-06T01:32:44.640388Z",
+			"eventType": "EVENT_TYPE_ACTIVITY_TASK_STARTED",
+			"taskId": "1048760",
+			"activityTaskStartedEventAttributes": {
+				"scheduledEventId": "5",
+				"identity": "54779@pN-mac-0074",
+				"requestId": "e20c4f37-72ee-4e5a-96a2-011178299d93",
+				"attempt": 1,
+				"workerVersion": {
+					"buildId": "328ea20f0a8fc6e1084a78f640134345"
+				}
+			}
+		},
+		{
+			"eventId": "7",
+			"eventTime": "2026-06-06T01:32:46.362707Z",
+			"eventType": "EVENT_TYPE_ACTIVITY_TASK_COMPLETED",
+			"taskId": "1048761",
+			"activityTaskCompletedEventAttributes": {
+				"result": {
+					"payloads": [
+						{
+							"metadata": {
+								"encoding": "json/plain"
+							},
+							"data": {
+								"text": null,
+								"function_calls": [
+									{
+										"name": "get_ip_address",
+										"args": {}
+									}
+								],
+								"raw_parts": [
+									{
+										"mediaResolution": null,
+										"codeExecutionResult": null,
+										"executableCode": null,
+										"fileData": null,
+										"functionCall": {
+											"id": "97xwo6uh",
+											"args": {},
+											"name": "get_ip_address",
+											"partialArgs": null,
+											"willContinue": null
+										},
+										"functionResponse": null,
+										"inlineData": null,
+										"text": null,
+										"thought": null,
+										"thoughtSignature": "EoEECv4DAQw51seXF8QCRl7lIvQkIND6I5qq4s7xJxv_gfeFbQkHeVpBq2EdsxqyNbfweSgL9wqKv3zH0iTV-yNOLGJUeyUBbsTZxqQ63PA2-5tq7NDQurgcGBrq8DrXwWOoTghcdzAO7DTCUulitd2O_7-l2D_8EJ87s_773kZTYoMj9IvIl2DzcEzX5jUE40OeVXmTPIqX-mM75XdgjEpHL47cDSF7V4ZwU963HPb9ZMutFGM4oG4HimkY3ZqVdzaQ_FpbaIRDcC6liZ4DfsT_KGaDY9wWBpzNLUXBveUJolqg0zElVarh8_umrVWykvdLA1B-AVM09L_ayqzGf4GgudzE4ObDYNd0v7kJsiFsQdkeCCl6ftl6E4O4Y2HL448cAxa6iAgWsCA0DXafkaSPG3VZ6-RfRz7PWKBXOh5Bsv-3PA3tQxRZhncW4-4M8pW3-U9FGCAN5MVeGgTWqUPNUEzG93a1Lzrk6cprJCAMhKvLAgYE-Cpw_55DTTsB1UKNjIvM0JKS1q0GvXEiLkcPX9Bx7G0I91NbPGt5S89Gkit4wYnsaJifOXnUWL5CdJJ409tI7MYAPgyxfxfca6mKanTLn4TezfBTXzWjXah-b2Zl-GOORMfUrERemnAsNtefEvNfPq3GsZ_XmmQm_C_OaWY46w1vNYSmKzzSZ_JnoCqi",
+										"videoMetadata": null,
+										"toolCall": null,
+										"toolResponse": null,
+										"partMetadata": null
+									}
+								]
+							}
+						}
+					]
+				},
+				"scheduledEventId": "5",
+				"startedEventId": "6",
+				"identity": "54779@pN-mac-0074"
+			}
+		},
+		{
+			"eventId": "8",
+			"eventTime": "2026-06-06T01:32:46.362724Z",
+			"eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+			"taskId": "1048762",
+			"workflowTaskScheduledEventAttributes": {
+				"taskQueue": {
+					"name": "54779@pN-mac-0074-8b379222642f4f8d91b3774e29a53038",
+					"kind": "TASK_QUEUE_KIND_STICKY",
+					"normalName": "gemini-agent-python-task-queue"
+				},
+				"startToCloseTimeout": "10s",
+				"attempt": 1
+			}
+		},
+		{
+			"eventId": "9",
+			"eventTime": "2026-06-06T01:32:46.364375Z",
+			"eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+			"taskId": "1048766",
+			"workflowTaskStartedEventAttributes": {
+				"scheduledEventId": "8",
+				"identity": "54779@pN-mac-0074",
+				"requestId": "dfa2714c-6ed0-4025-a68d-1f75ced6fc6e",
+				"historySizeBytes": "6507",
+				"workerVersion": {
+					"buildId": "328ea20f0a8fc6e1084a78f640134345"
+				}
+			}
+		},
+		{
+			"eventId": "10",
+			"eventTime": "2026-06-06T01:32:46.368460Z",
+			"eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+			"taskId": "1048770",
+			"workflowTaskCompletedEventAttributes": {
+				"scheduledEventId": "8",
+				"startedEventId": "9",
+				"identity": "54779@pN-mac-0074",
+				"workerVersion": {
+					"buildId": "328ea20f0a8fc6e1084a78f640134345"
+				},
+				"sdkMetadata": {},
+				"meteringMetadata": {}
+			}
+		},
+		{
+			"eventId": "11",
+			"eventTime": "2026-06-06T01:32:46.368497Z",
+			"eventType": "EVENT_TYPE_ACTIVITY_TASK_SCHEDULED",
+			"taskId": "1048771",
+			"activityTaskScheduledEventAttributes": {
+				"activityId": "2",
+				"activityType": {
+					"name": "get_ip_address"
+				},
+				"taskQueue": {
+					"name": "gemini-agent-python-task-queue",
+					"kind": "TASK_QUEUE_KIND_NORMAL"
+				},
+				"header": {},
+				"input": {
+					"payloads": [
+						{
+							"metadata": {
+								"encoding": "json/plain"
+							},
+							"data": {}
+						}
+					]
+				},
+				"scheduleToCloseTimeout": "0s",
+				"scheduleToStartTimeout": "0s",
+				"startToCloseTimeout": "30s",
+				"heartbeatTimeout": "0s",
+				"workflowTaskCompletedEventId": "10",
+				"retryPolicy": {
+					"initialInterval": "1s",
+					"backoffCoefficient": 2,
+					"maximumInterval": "100s"
+				},
+				"useWorkflowBuildId": true,
+				"priority": {}
+			}
+		},
+		{
+			"eventId": "12",
+			"eventTime": "2026-06-06T01:32:46.369754Z",
+			"eventType": "EVENT_TYPE_ACTIVITY_TASK_STARTED",
+			"taskId": "1048776",
+			"activityTaskStartedEventAttributes": {
+				"scheduledEventId": "11",
+				"identity": "54779@pN-mac-0074",
+				"requestId": "6346cfc9-1cb7-4704-b359-54a4e713ca63",
+				"attempt": 1,
+				"workerVersion": {
+					"buildId": "328ea20f0a8fc6e1084a78f640134345"
+				}
+			}
+		},
+		{
+			"eventId": "13",
+			"eventTime": "2026-06-06T01:32:46.437583Z",
+			"eventType": "EVENT_TYPE_ACTIVITY_TASK_COMPLETED",
+			"taskId": "1048777",
+			"activityTaskCompletedEventAttributes": {
+				"result": {
+					"payloads": [
+						{
+							"metadata": {
+								"encoding": "json/plain"
+							},
+							"data": "202.12.27.33"
+						}
+					]
+				},
+				"scheduledEventId": "11",
+				"startedEventId": "12",
+				"identity": "54779@pN-mac-0074"
+			}
+		},
+		{
+			"eventId": "14",
+			"eventTime": "2026-06-06T01:32:46.437588Z",
+			"eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+			"taskId": "1048778",
+			"workflowTaskScheduledEventAttributes": {
+				"taskQueue": {
+					"name": "54779@pN-mac-0074-8b379222642f4f8d91b3774e29a53038",
+					"kind": "TASK_QUEUE_KIND_STICKY",
+					"normalName": "gemini-agent-python-task-queue"
+				},
+				"startToCloseTimeout": "10s",
+				"attempt": 1
+			}
+		},
+		{
+			"eventId": "15",
+			"eventTime": "2026-06-06T01:32:46.438455Z",
+			"eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+			"taskId": "1048782",
+			"workflowTaskStartedEventAttributes": {
+				"scheduledEventId": "14",
+				"identity": "54779@pN-mac-0074",
+				"requestId": "db3f6439-418e-4b41-8a37-53e6057ea903",
+				"historySizeBytes": "7214",
+				"workerVersion": {
+					"buildId": "328ea20f0a8fc6e1084a78f640134345"
+				}
+			}
+		},
+		{
+			"eventId": "16",
+			"eventTime": "2026-06-06T01:32:46.441332Z",
+			"eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+			"taskId": "1048786",
+			"workflowTaskCompletedEventAttributes": {
+				"scheduledEventId": "14",
+				"startedEventId": "15",
+				"identity": "54779@pN-mac-0074",
+				"workerVersion": {
+					"buildId": "328ea20f0a8fc6e1084a78f640134345"
+				},
+				"sdkMetadata": {},
+				"meteringMetadata": {}
+			}
+		},
+		{
+			"eventId": "17",
+			"eventTime": "2026-06-06T01:32:46.441359Z",
+			"eventType": "EVENT_TYPE_ACTIVITY_TASK_SCHEDULED",
+			"taskId": "1048787",
+			"activityTaskScheduledEventAttributes": {
+				"activityId": "3",
+				"activityType": {
+					"name": "generate_content"
+				},
+				"taskQueue": {
+					"name": "gemini-agent-python-task-queue",
+					"kind": "TASK_QUEUE_KIND_NORMAL"
+				},
+				"header": {},
+				"input": {
+					"payloads": [
+						{
+							"metadata": {
+								"encoding": "json/plain"
+							},
+							"data": {
+								"model": "gemini-3.5-flash",
+								"system_instruction": "\nYou are a helpful agent that can use tools to help the user.\nYou will be given an input from the user and a list of tools to use.\nYou may or may not need to use the tools to satisfy the user ask.\nIf no tools are needed, respond in haikus.\n",
+								"contents": [
+									{
+										"parts": [
+											{
+												"mediaResolution": null,
+												"codeExecutionResult": null,
+												"executableCode": null,
+												"fileData": null,
+												"functionCall": null,
+												"functionResponse": null,
+												"inlineData": null,
+												"text": "are there any weather alerts for where I am?",
+												"thought": null,
+												"thoughtSignature": null,
+												"videoMetadata": null,
+												"toolCall": null,
+												"toolResponse": null,
+												"partMetadata": null
+											}
+										],
+										"role": "user"
+									},
+									{
+										"parts": [
+											{
+												"mediaResolution": null,
+												"codeExecutionResult": null,
+												"executableCode": null,
+												"fileData": null,
+												"functionCall": {
+													"id": "97xwo6uh",
+													"args": {},
+													"name": "get_ip_address",
+													"partialArgs": null,
+													"willContinue": null
+												},
+												"functionResponse": null,
+												"inlineData": null,
+												"text": null,
+												"thought": null,
+												"thoughtSignature": "EoEECv4DAQw51seXF8QCRl7lIvQkIND6I5qq4s7xJxv_gfeFbQkHeVpBq2EdsxqyNbfweSgL9wqKv3zH0iTV-yNOLGJUeyUBbsTZxqQ63PA2-5tq7NDQurgcGBrq8DrXwWOoTghcdzAO7DTCUulitd2O_7-l2D_8EJ87s_773kZTYoMj9IvIl2DzcEzX5jUE40OeVXmTPIqX-mM75XdgjEpHL47cDSF7V4ZwU963HPb9ZMutFGM4oG4HimkY3ZqVdzaQ_FpbaIRDcC6liZ4DfsT_KGaDY9wWBpzNLUXBveUJolqg0zElVarh8_umrVWykvdLA1B-AVM09L_ayqzGf4GgudzE4ObDYNd0v7kJsiFsQdkeCCl6ftl6E4O4Y2HL448cAxa6iAgWsCA0DXafkaSPG3VZ6-RfRz7PWKBXOh5Bsv-3PA3tQxRZhncW4-4M8pW3-U9FGCAN5MVeGgTWqUPNUEzG93a1Lzrk6cprJCAMhKvLAgYE-Cpw_55DTTsB1UKNjIvM0JKS1q0GvXEiLkcPX9Bx7G0I91NbPGt5S89Gkit4wYnsaJifOXnUWL5CdJJ409tI7MYAPgyxfxfca6mKanTLn4TezfBTXzWjXah-b2Zl-GOORMfUrERemnAsNtefEvNfPq3GsZ_XmmQm_C_OaWY46w1vNYSmKzzSZ_JnoCqi",
+												"videoMetadata": null,
+												"toolCall": null,
+												"toolResponse": null,
+												"partMetadata": null
+											}
+										],
+										"role": "model"
+									},
+									{
+										"parts": [
+											{
+												"mediaResolution": null,
+												"codeExecutionResult": null,
+												"executableCode": null,
+												"fileData": null,
+												"functionCall": null,
+												"functionResponse": {
+													"willContinue": null,
+													"scheduling": null,
+													"parts": null,
+													"id": null,
+													"name": "get_ip_address",
+													"response": {
+														"result": "202.12.27.33"
+													}
+												},
+												"inlineData": null,
+												"text": null,
+												"thought": null,
+												"thoughtSignature": null,
+												"videoMetadata": null,
+												"toolCall": null,
+												"toolResponse": null,
+												"partMetadata": null
+											}
+										],
+										"role": "user"
+									}
+								],
+								"tools": [
+									{
+										"retrieval": null,
+										"computerUse": null,
+										"fileSearch": null,
+										"googleSearch": null,
+										"googleMaps": null,
+										"codeExecution": null,
+										"enterpriseWebSearch": null,
+										"functionDeclarations": [
+											{
+												"description": "Get weather alerts for a US state.\n\nArgs:\n    request: The request object containing:\n        - state: Two-letter US state code (e.g. CA, NY)",
+												"name": "get_weather_alerts",
+												"parameters": {
+													"additionalProperties": null,
+													"defs": null,
+													"ref": null,
+													"anyOf": null,
+													"default": null,
+													"description": null,
+													"enum": null,
+													"example": null,
+													"format": null,
+													"items": null,
+													"maxItems": null,
+													"maxLength": null,
+													"maxProperties": null,
+													"maximum": null,
+													"minItems": null,
+													"minLength": null,
+													"minProperties": null,
+													"minimum": null,
+													"nullable": null,
+													"pattern": null,
+													"properties": {
+														"request": {
+															"additionalProperties": null,
+															"defs": null,
+															"ref": null,
+															"anyOf": null,
+															"default": null,
+															"description": null,
+															"enum": null,
+															"example": null,
+															"format": null,
+															"items": null,
+															"maxItems": null,
+															"maxLength": null,
+															"maxProperties": null,
+															"maximum": null,
+															"minItems": null,
+															"minLength": null,
+															"minProperties": null,
+															"minimum": null,
+															"nullable": null,
+															"pattern": null,
+															"properties": {
+																"state": {
+																	"additionalProperties": null,
+																	"defs": null,
+																	"ref": null,
+																	"anyOf": null,
+																	"default": null,
+																	"description": null,
+																	"enum": null,
+																	"example": null,
+																	"format": null,
+																	"items": null,
+																	"maxItems": null,
+																	"maxLength": null,
+																	"maxProperties": null,
+																	"maximum": null,
+																	"minItems": null,
+																	"minLength": null,
+																	"minProperties": null,
+																	"minimum": null,
+																	"nullable": null,
+																	"pattern": null,
+																	"properties": null,
+																	"propertyOrdering": null,
+																	"required": null,
+																	"title": null,
+																	"type": "STRING"
+																}
+															},
+															"propertyOrdering": null,
+															"required": ["state"],
+															"title": null,
+															"type": "OBJECT"
+														}
+													},
+													"propertyOrdering": null,
+													"required": ["request"],
+													"title": null,
+													"type": "OBJECT"
+												},
+												"parametersJsonSchema": null,
+												"response": null,
+												"responseJsonSchema": null,
+												"behavior": null
+											},
+											{
+												"description": "Get the location information for an IP address including city, state, and country.\n\nArgs:\n    request: The request object containing:\n        - ipaddress: An IP address to look up",
+												"name": "get_location_info",
+												"parameters": {
+													"additionalProperties": null,
+													"defs": null,
+													"ref": null,
+													"anyOf": null,
+													"default": null,
+													"description": null,
+													"enum": null,
+													"example": null,
+													"format": null,
+													"items": null,
+													"maxItems": null,
+													"maxLength": null,
+													"maxProperties": null,
+													"maximum": null,
+													"minItems": null,
+													"minLength": null,
+													"minProperties": null,
+													"minimum": null,
+													"nullable": null,
+													"pattern": null,
+													"properties": {
+														"request": {
+															"additionalProperties": null,
+															"defs": null,
+															"ref": null,
+															"anyOf": null,
+															"default": null,
+															"description": null,
+															"enum": null,
+															"example": null,
+															"format": null,
+															"items": null,
+															"maxItems": null,
+															"maxLength": null,
+															"maxProperties": null,
+															"maximum": null,
+															"minItems": null,
+															"minLength": null,
+															"minProperties": null,
+															"minimum": null,
+															"nullable": null,
+															"pattern": null,
+															"properties": {
+																"ipaddress": {
+																	"additionalProperties": null,
+																	"defs": null,
+																	"ref": null,
+																	"anyOf": null,
+																	"default": null,
+																	"description": null,
+																	"enum": null,
+																	"example": null,
+																	"format": null,
+																	"items": null,
+																	"maxItems": null,
+																	"maxLength": null,
+																	"maxProperties": null,
+																	"maximum": null,
+																	"minItems": null,
+																	"minLength": null,
+																	"minProperties": null,
+																	"minimum": null,
+																	"nullable": null,
+																	"pattern": null,
+																	"properties": null,
+																	"propertyOrdering": null,
+																	"required": null,
+																	"title": null,
+																	"type": "STRING"
+																}
+															},
+															"propertyOrdering": null,
+															"required": ["ipaddress"],
+															"title": null,
+															"type": "OBJECT"
+														}
+													},
+													"propertyOrdering": null,
+													"required": ["request"],
+													"title": null,
+													"type": "OBJECT"
+												},
+												"parametersJsonSchema": null,
+												"response": null,
+												"responseJsonSchema": null,
+												"behavior": null
+											},
+											{
+												"description": "Get the public IP address of the current machine.",
+												"name": "get_ip_address",
+												"parameters": null,
+												"parametersJsonSchema": null,
+												"response": null,
+												"responseJsonSchema": null,
+												"behavior": null
+											}
+										],
+										"googleSearchRetrieval": null,
+										"parallelAiSearch": null,
+										"urlContext": null,
+										"mcpServers": null
+									}
+								]
+							}
+						}
+					]
+				},
+				"scheduleToCloseTimeout": "0s",
+				"scheduleToStartTimeout": "0s",
+				"startToCloseTimeout": "60s",
+				"heartbeatTimeout": "0s",
+				"workflowTaskCompletedEventId": "16",
+				"retryPolicy": {
+					"initialInterval": "1s",
+					"backoffCoefficient": 2,
+					"maximumInterval": "100s"
+				},
+				"useWorkflowBuildId": true,
+				"priority": {}
+			}
+		},
+		{
+			"eventId": "18",
+			"eventTime": "2026-06-06T01:32:46.442640Z",
+			"eventType": "EVENT_TYPE_ACTIVITY_TASK_STARTED",
+			"taskId": "1048792",
+			"activityTaskStartedEventAttributes": {
+				"scheduledEventId": "17",
+				"identity": "54779@pN-mac-0074",
+				"requestId": "997870a2-07ac-4b1e-98a5-2844e29c0763",
+				"attempt": 1,
+				"workerVersion": {
+					"buildId": "328ea20f0a8fc6e1084a78f640134345"
+				}
+			}
+		},
+		{
+			"eventId": "19",
+			"eventTime": "2026-06-06T01:32:47.946845Z",
+			"eventType": "EVENT_TYPE_ACTIVITY_TASK_COMPLETED",
+			"taskId": "1048793",
+			"activityTaskCompletedEventAttributes": {
+				"result": {
+					"payloads": [
+						{
+							"metadata": {
+								"encoding": "json/plain"
+							},
+							"data": {
+								"text": null,
+								"function_calls": [
+									{
+										"name": "get_location_info",
+										"args": {
+											"request": {
+												"ipaddress": "202.12.27.33"
+											}
+										}
+									}
+								],
+								"raw_parts": [
+									{
+										"mediaResolution": null,
+										"codeExecutionResult": null,
+										"executableCode": null,
+										"fileData": null,
+										"functionCall": {
+											"id": "xx5kl5fm",
+											"args": {
+												"request": {
+													"ipaddress": "202.12.27.33"
+												}
+											},
+											"name": "get_location_info",
+											"partialArgs": null,
+											"willContinue": null
+										},
+										"functionResponse": null,
+										"inlineData": null,
+										"text": null,
+										"thought": null,
+										"thoughtSignature": "EtQBCtEBAQw51seRpoSUvqDlrW2kpUKQXWrvyRAPw42lYbjFmo3yNTxgHMF50JHjunzRB5cClkuCbRLfwXUh-LBfWvyn_XS5Pk8CvxuDH_qbx4JGrD5IwOLkbS3GHNiwTb7fwo3OmVfIWPglKXxjYsLAbJ1pRC1-rlJ15y_ragwW6VjHix-9mCxtzkzCWJabYOUTsqjPRaAnHcTkyA9u5C8gooieXPEGOie665PMZ-gwqQ9ckRjh_6O0KyJNw0Y8RN_bZnNeplUuf7nrl9y5_62p1VmEtt0=",
+										"videoMetadata": null,
+										"toolCall": null,
+										"toolResponse": null,
+										"partMetadata": null
+									}
+								]
+							}
+						}
+					]
+				},
+				"scheduledEventId": "17",
+				"startedEventId": "18",
+				"identity": "54779@pN-mac-0074"
+			}
+		},
+		{
+			"eventId": "20",
+			"eventTime": "2026-06-06T01:32:47.946855Z",
+			"eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+			"taskId": "1048794",
+			"workflowTaskScheduledEventAttributes": {
+				"taskQueue": {
+					"name": "54779@pN-mac-0074-8b379222642f4f8d91b3774e29a53038",
+					"kind": "TASK_QUEUE_KIND_STICKY",
+					"normalName": "gemini-agent-python-task-queue"
+				},
+				"startToCloseTimeout": "10s",
+				"attempt": 1
+			}
+		},
+		{
+			"eventId": "21",
+			"eventTime": "2026-06-06T01:32:47.948938Z",
+			"eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+			"taskId": "1048798",
+			"workflowTaskStartedEventAttributes": {
+				"scheduledEventId": "20",
+				"identity": "54779@pN-mac-0074",
+				"requestId": "1171a015-cb44-4bea-8317-156f2a2b6b9a",
+				"historySizeBytes": "14497",
+				"workerVersion": {
+					"buildId": "328ea20f0a8fc6e1084a78f640134345"
+				}
+			}
+		},
+		{
+			"eventId": "22",
+			"eventTime": "2026-06-06T01:32:47.953820Z",
+			"eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+			"taskId": "1048802",
+			"workflowTaskCompletedEventAttributes": {
+				"scheduledEventId": "20",
+				"startedEventId": "21",
+				"identity": "54779@pN-mac-0074",
+				"workerVersion": {
+					"buildId": "328ea20f0a8fc6e1084a78f640134345"
+				},
+				"sdkMetadata": {},
+				"meteringMetadata": {}
+			}
+		},
+		{
+			"eventId": "23",
+			"eventTime": "2026-06-06T01:32:47.953849Z",
+			"eventType": "EVENT_TYPE_ACTIVITY_TASK_SCHEDULED",
+			"taskId": "1048803",
+			"activityTaskScheduledEventAttributes": {
+				"activityId": "4",
+				"activityType": {
+					"name": "get_location_info"
+				},
+				"taskQueue": {
+					"name": "gemini-agent-python-task-queue",
+					"kind": "TASK_QUEUE_KIND_NORMAL"
+				},
+				"header": {},
+				"input": {
+					"payloads": [
+						{
+							"metadata": {
+								"encoding": "json/plain"
+							},
+							"data": {
+								"request": {
+									"ipaddress": "202.12.27.33"
+								}
+							}
+						}
+					]
+				},
+				"scheduleToCloseTimeout": "0s",
+				"scheduleToStartTimeout": "0s",
+				"startToCloseTimeout": "30s",
+				"heartbeatTimeout": "0s",
+				"workflowTaskCompletedEventId": "22",
+				"retryPolicy": {
+					"initialInterval": "1s",
+					"backoffCoefficient": 2,
+					"maximumInterval": "100s"
+				},
+				"useWorkflowBuildId": true,
+				"priority": {}
+			}
+		},
+		{
+			"eventId": "24",
+			"eventTime": "2026-06-06T01:32:47.954915Z",
+			"eventType": "EVENT_TYPE_ACTIVITY_TASK_STARTED",
+			"taskId": "1048808",
+			"activityTaskStartedEventAttributes": {
+				"scheduledEventId": "23",
+				"identity": "54779@pN-mac-0074",
+				"requestId": "f3c0f54d-e6c6-4aa8-b505-5abdb8e5a130",
+				"attempt": 1,
+				"workerVersion": {
+					"buildId": "328ea20f0a8fc6e1084a78f640134345"
+				}
+			}
+		},
+		{
+			"eventId": "25",
+			"eventTime": "2026-06-06T01:32:48.194447Z",
+			"eventType": "EVENT_TYPE_ACTIVITY_TASK_COMPLETED",
+			"taskId": "1048809",
+			"activityTaskCompletedEventAttributes": {
+				"result": {
+					"payloads": [
+						{
+							"metadata": {
+								"encoding": "json/plain"
+							},
+							"data": "Shinjuku, Tokyo, Japan"
+						}
+					]
+				},
+				"scheduledEventId": "23",
+				"startedEventId": "24",
+				"identity": "54779@pN-mac-0074"
+			}
+		},
+		{
+			"eventId": "26",
+			"eventTime": "2026-06-06T01:32:48.194456Z",
+			"eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+			"taskId": "1048810",
+			"workflowTaskScheduledEventAttributes": {
+				"taskQueue": {
+					"name": "54779@pN-mac-0074-8b379222642f4f8d91b3774e29a53038",
+					"kind": "TASK_QUEUE_KIND_STICKY",
+					"normalName": "gemini-agent-python-task-queue"
+				},
+				"startToCloseTimeout": "10s",
+				"attempt": 1
+			}
+		},
+		{
+			"eventId": "27",
+			"eventTime": "2026-06-06T01:32:48.195609Z",
+			"eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+			"taskId": "1048814",
+			"workflowTaskStartedEventAttributes": {
+				"scheduledEventId": "26",
+				"identity": "54779@pN-mac-0074",
+				"requestId": "18a79ae4-adbe-4438-a342-e66005d06ef6",
+				"historySizeBytes": "15254",
+				"workerVersion": {
+					"buildId": "328ea20f0a8fc6e1084a78f640134345"
+				}
+			}
+		},
+		{
+			"eventId": "28",
+			"eventTime": "2026-06-06T01:32:48.198811Z",
+			"eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+			"taskId": "1048818",
+			"workflowTaskCompletedEventAttributes": {
+				"scheduledEventId": "26",
+				"startedEventId": "27",
+				"identity": "54779@pN-mac-0074",
+				"workerVersion": {
+					"buildId": "328ea20f0a8fc6e1084a78f640134345"
+				},
+				"sdkMetadata": {},
+				"meteringMetadata": {}
+			}
+		},
+		{
+			"eventId": "29",
+			"eventTime": "2026-06-06T01:32:48.198839Z",
+			"eventType": "EVENT_TYPE_ACTIVITY_TASK_SCHEDULED",
+			"taskId": "1048819",
+			"activityTaskScheduledEventAttributes": {
+				"activityId": "5",
+				"activityType": {
+					"name": "generate_content"
+				},
+				"taskQueue": {
+					"name": "gemini-agent-python-task-queue",
+					"kind": "TASK_QUEUE_KIND_NORMAL"
+				},
+				"header": {},
+				"input": {
+					"payloads": [
+						{
+							"metadata": {
+								"encoding": "json/plain"
+							},
+							"data": {
+								"model": "gemini-3.5-flash",
+								"system_instruction": "\nYou are a helpful agent that can use tools to help the user.\nYou will be given an input from the user and a list of tools to use.\nYou may or may not need to use the tools to satisfy the user ask.\nIf no tools are needed, respond in haikus.\n",
+								"contents": [
+									{
+										"parts": [
+											{
+												"mediaResolution": null,
+												"codeExecutionResult": null,
+												"executableCode": null,
+												"fileData": null,
+												"functionCall": null,
+												"functionResponse": null,
+												"inlineData": null,
+												"text": "are there any weather alerts for where I am?",
+												"thought": null,
+												"thoughtSignature": null,
+												"videoMetadata": null,
+												"toolCall": null,
+												"toolResponse": null,
+												"partMetadata": null
+											}
+										],
+										"role": "user"
+									},
+									{
+										"parts": [
+											{
+												"mediaResolution": null,
+												"codeExecutionResult": null,
+												"executableCode": null,
+												"fileData": null,
+												"functionCall": {
+													"id": "97xwo6uh",
+													"args": {},
+													"name": "get_ip_address",
+													"partialArgs": null,
+													"willContinue": null
+												},
+												"functionResponse": null,
+												"inlineData": null,
+												"text": null,
+												"thought": null,
+												"thoughtSignature": "EoEECv4DAQw51seXF8QCRl7lIvQkIND6I5qq4s7xJxv_gfeFbQkHeVpBq2EdsxqyNbfweSgL9wqKv3zH0iTV-yNOLGJUeyUBbsTZxqQ63PA2-5tq7NDQurgcGBrq8DrXwWOoTghcdzAO7DTCUulitd2O_7-l2D_8EJ87s_773kZTYoMj9IvIl2DzcEzX5jUE40OeVXmTPIqX-mM75XdgjEpHL47cDSF7V4ZwU963HPb9ZMutFGM4oG4HimkY3ZqVdzaQ_FpbaIRDcC6liZ4DfsT_KGaDY9wWBpzNLUXBveUJolqg0zElVarh8_umrVWykvdLA1B-AVM09L_ayqzGf4GgudzE4ObDYNd0v7kJsiFsQdkeCCl6ftl6E4O4Y2HL448cAxa6iAgWsCA0DXafkaSPG3VZ6-RfRz7PWKBXOh5Bsv-3PA3tQxRZhncW4-4M8pW3-U9FGCAN5MVeGgTWqUPNUEzG93a1Lzrk6cprJCAMhKvLAgYE-Cpw_55DTTsB1UKNjIvM0JKS1q0GvXEiLkcPX9Bx7G0I91NbPGt5S89Gkit4wYnsaJifOXnUWL5CdJJ409tI7MYAPgyxfxfca6mKanTLn4TezfBTXzWjXah-b2Zl-GOORMfUrERemnAsNtefEvNfPq3GsZ_XmmQm_C_OaWY46w1vNYSmKzzSZ_JnoCqi",
+												"videoMetadata": null,
+												"toolCall": null,
+												"toolResponse": null,
+												"partMetadata": null
+											}
+										],
+										"role": "model"
+									},
+									{
+										"parts": [
+											{
+												"mediaResolution": null,
+												"codeExecutionResult": null,
+												"executableCode": null,
+												"fileData": null,
+												"functionCall": null,
+												"functionResponse": {
+													"willContinue": null,
+													"scheduling": null,
+													"parts": null,
+													"id": null,
+													"name": "get_ip_address",
+													"response": {
+														"result": "202.12.27.33"
+													}
+												},
+												"inlineData": null,
+												"text": null,
+												"thought": null,
+												"thoughtSignature": null,
+												"videoMetadata": null,
+												"toolCall": null,
+												"toolResponse": null,
+												"partMetadata": null
+											}
+										],
+										"role": "user"
+									},
+									{
+										"parts": [
+											{
+												"mediaResolution": null,
+												"codeExecutionResult": null,
+												"executableCode": null,
+												"fileData": null,
+												"functionCall": {
+													"id": "xx5kl5fm",
+													"args": {
+														"request": {
+															"ipaddress": "202.12.27.33"
+														}
+													},
+													"name": "get_location_info",
+													"partialArgs": null,
+													"willContinue": null
+												},
+												"functionResponse": null,
+												"inlineData": null,
+												"text": null,
+												"thought": null,
+												"thoughtSignature": "EtQBCtEBAQw51seRpoSUvqDlrW2kpUKQXWrvyRAPw42lYbjFmo3yNTxgHMF50JHjunzRB5cClkuCbRLfwXUh-LBfWvyn_XS5Pk8CvxuDH_qbx4JGrD5IwOLkbS3GHNiwTb7fwo3OmVfIWPglKXxjYsLAbJ1pRC1-rlJ15y_ragwW6VjHix-9mCxtzkzCWJabYOUTsqjPRaAnHcTkyA9u5C8gooieXPEGOie665PMZ-gwqQ9ckRjh_6O0KyJNw0Y8RN_bZnNeplUuf7nrl9y5_62p1VmEtt0=",
+												"videoMetadata": null,
+												"toolCall": null,
+												"toolResponse": null,
+												"partMetadata": null
+											}
+										],
+										"role": "model"
+									},
+									{
+										"parts": [
+											{
+												"mediaResolution": null,
+												"codeExecutionResult": null,
+												"executableCode": null,
+												"fileData": null,
+												"functionCall": null,
+												"functionResponse": {
+													"willContinue": null,
+													"scheduling": null,
+													"parts": null,
+													"id": null,
+													"name": "get_location_info",
+													"response": {
+														"result": "Shinjuku, Tokyo, Japan"
+													}
+												},
+												"inlineData": null,
+												"text": null,
+												"thought": null,
+												"thoughtSignature": null,
+												"videoMetadata": null,
+												"toolCall": null,
+												"toolResponse": null,
+												"partMetadata": null
+											}
+										],
+										"role": "user"
+									}
+								],
+								"tools": [
+									{
+										"retrieval": null,
+										"computerUse": null,
+										"fileSearch": null,
+										"googleSearch": null,
+										"googleMaps": null,
+										"codeExecution": null,
+										"enterpriseWebSearch": null,
+										"functionDeclarations": [
+											{
+												"description": "Get weather alerts for a US state.\n\nArgs:\n    request: The request object containing:\n        - state: Two-letter US state code (e.g. CA, NY)",
+												"name": "get_weather_alerts",
+												"parameters": {
+													"additionalProperties": null,
+													"defs": null,
+													"ref": null,
+													"anyOf": null,
+													"default": null,
+													"description": null,
+													"enum": null,
+													"example": null,
+													"format": null,
+													"items": null,
+													"maxItems": null,
+													"maxLength": null,
+													"maxProperties": null,
+													"maximum": null,
+													"minItems": null,
+													"minLength": null,
+													"minProperties": null,
+													"minimum": null,
+													"nullable": null,
+													"pattern": null,
+													"properties": {
+														"request": {
+															"additionalProperties": null,
+															"defs": null,
+															"ref": null,
+															"anyOf": null,
+															"default": null,
+															"description": null,
+															"enum": null,
+															"example": null,
+															"format": null,
+															"items": null,
+															"maxItems": null,
+															"maxLength": null,
+															"maxProperties": null,
+															"maximum": null,
+															"minItems": null,
+															"minLength": null,
+															"minProperties": null,
+															"minimum": null,
+															"nullable": null,
+															"pattern": null,
+															"properties": {
+																"state": {
+																	"additionalProperties": null,
+																	"defs": null,
+																	"ref": null,
+																	"anyOf": null,
+																	"default": null,
+																	"description": null,
+																	"enum": null,
+																	"example": null,
+																	"format": null,
+																	"items": null,
+																	"maxItems": null,
+																	"maxLength": null,
+																	"maxProperties": null,
+																	"maximum": null,
+																	"minItems": null,
+																	"minLength": null,
+																	"minProperties": null,
+																	"minimum": null,
+																	"nullable": null,
+																	"pattern": null,
+																	"properties": null,
+																	"propertyOrdering": null,
+																	"required": null,
+																	"title": null,
+																	"type": "STRING"
+																}
+															},
+															"propertyOrdering": null,
+															"required": ["state"],
+															"title": null,
+															"type": "OBJECT"
+														}
+													},
+													"propertyOrdering": null,
+													"required": ["request"],
+													"title": null,
+													"type": "OBJECT"
+												},
+												"parametersJsonSchema": null,
+												"response": null,
+												"responseJsonSchema": null,
+												"behavior": null
+											},
+											{
+												"description": "Get the location information for an IP address including city, state, and country.\n\nArgs:\n    request: The request object containing:\n        - ipaddress: An IP address to look up",
+												"name": "get_location_info",
+												"parameters": {
+													"additionalProperties": null,
+													"defs": null,
+													"ref": null,
+													"anyOf": null,
+													"default": null,
+													"description": null,
+													"enum": null,
+													"example": null,
+													"format": null,
+													"items": null,
+													"maxItems": null,
+													"maxLength": null,
+													"maxProperties": null,
+													"maximum": null,
+													"minItems": null,
+													"minLength": null,
+													"minProperties": null,
+													"minimum": null,
+													"nullable": null,
+													"pattern": null,
+													"properties": {
+														"request": {
+															"additionalProperties": null,
+															"defs": null,
+															"ref": null,
+															"anyOf": null,
+															"default": null,
+															"description": null,
+															"enum": null,
+															"example": null,
+															"format": null,
+															"items": null,
+															"maxItems": null,
+															"maxLength": null,
+															"maxProperties": null,
+															"maximum": null,
+															"minItems": null,
+															"minLength": null,
+															"minProperties": null,
+															"minimum": null,
+															"nullable": null,
+															"pattern": null,
+															"properties": {
+																"ipaddress": {
+																	"additionalProperties": null,
+																	"defs": null,
+																	"ref": null,
+																	"anyOf": null,
+																	"default": null,
+																	"description": null,
+																	"enum": null,
+																	"example": null,
+																	"format": null,
+																	"items": null,
+																	"maxItems": null,
+																	"maxLength": null,
+																	"maxProperties": null,
+																	"maximum": null,
+																	"minItems": null,
+																	"minLength": null,
+																	"minProperties": null,
+																	"minimum": null,
+																	"nullable": null,
+																	"pattern": null,
+																	"properties": null,
+																	"propertyOrdering": null,
+																	"required": null,
+																	"title": null,
+																	"type": "STRING"
+																}
+															},
+															"propertyOrdering": null,
+															"required": ["ipaddress"],
+															"title": null,
+															"type": "OBJECT"
+														}
+													},
+													"propertyOrdering": null,
+													"required": ["request"],
+													"title": null,
+													"type": "OBJECT"
+												},
+												"parametersJsonSchema": null,
+												"response": null,
+												"responseJsonSchema": null,
+												"behavior": null
+											},
+											{
+												"description": "Get the public IP address of the current machine.",
+												"name": "get_ip_address",
+												"parameters": null,
+												"parametersJsonSchema": null,
+												"response": null,
+												"responseJsonSchema": null,
+												"behavior": null
+											}
+										],
+										"googleSearchRetrieval": null,
+										"parallelAiSearch": null,
+										"urlContext": null,
+										"mcpServers": null
+									}
+								]
+							}
+						}
+					]
+				},
+				"scheduleToCloseTimeout": "0s",
+				"scheduleToStartTimeout": "0s",
+				"startToCloseTimeout": "60s",
+				"heartbeatTimeout": "0s",
+				"workflowTaskCompletedEventId": "28",
+				"retryPolicy": {
+					"initialInterval": "1s",
+					"backoffCoefficient": 2,
+					"maximumInterval": "100s"
+				},
+				"useWorkflowBuildId": true,
+				"priority": {}
+			}
+		},
+		{
+			"eventId": "30",
+			"eventTime": "2026-06-06T01:34:19.864560Z",
+			"eventType": "EVENT_TYPE_ACTIVITY_TASK_STARTED",
+			"taskId": "1048839",
+			"activityTaskStartedEventAttributes": {
+				"scheduledEventId": "29",
+				"identity": "54779@pN-mac-0074",
+				"requestId": "e53c2875-e5e7-4e6f-a14c-f6ae3abb6be5",
+				"attempt": 6,
+				"lastFailure": {
+					"message": "Failure exceeds size limit.",
+					"cause": {
+						"message": "[Errno 8] nodename nor servname provided, or not known",
+						"stackTrace": "  File \"/Users/kaita.nakamura/Documents/temporal/.venv/lib/python3.12/site-packages/temporalio/worker/_activity.py\", line 359, in _handle_start_activity_task\n    result = await self._execute_activity(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/kaita.nakamura/Documents/temporal/.venv/lib/python3.12/site-packages/temporalio/worker/_activity.py\", line 714, in _execute_activity\n    return await impl.execute_activity(input)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/kaita.nakamura/Documents/temporal/.venv/lib/python3.12/site-packages/temporalio/worker/_activity.py\", line 909, in execute_activity\n    return await input.fn(*input.args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/kaita.nakamura/Documents/temporal/durable_agent_worker.py\", line 162, in generate_content\n    response = await client.aio.models.generate_content(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/kaita.nakamura/Documents/temporal/.venv/lib/python3.12/site-packages/google/genai/models.py\", line 8512, in generate_content\n    return await self._generate_content(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/kaita.nakamura/Documents/temporal/.venv/lib/python3.12/site-packages/google/genai/models.py\", line 7076, in _generate_content\n    response = await self._api_client.async_request(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/kaita.nakamura/Documents/temporal/.venv/lib/python3.12/site-packages/google/genai/_api_client.py\", line 1657, in async_request\n    result = await self._async_request(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/kaita.nakamura/Documents/temporal/.venv/lib/python3.12/site-packages/google/genai/_api_client.py\", line 1590, in _async_request\n    return await self._async_retry(  # type: ignore[no-any-return]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/kaita.nakamura/Documents/temporal/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 112, in __call__\n    do = await self.iter(retry_state=retry_state)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/kaita.nakamura/Documents/temporal/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 157, in iter\n    result = await action(retry_state)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/kaita.nakamura/Documents/temporal/.venv/lib/python3.12/site-packages/tenacity/_utils.py\", line 111, in inner\n    return call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/kaita.nakamura/Documents/temporal/.venv/lib/python3.12/site-packages/tenacity/__init__.py\", line 413, in exc_check\n    raise retry_exc.reraise()\n          ^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/kaita.nakamura/Documents/temporal/.venv/lib/python3.12/site-packages/tenacity/__init__.py\", line 184, in reraise\n    raise self.last_attempt.result()\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py\", line 449, in result\n    return self.__get_result()\n           ^^^^^^^^^^^^^^^^^^^\n\n  File \"/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py\", line 401, in __get_result\n    raise self._exception\n\n  File \"/Users/kaita.nakamura/Documents/temporal/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 116, in __call__\n    result = await fn(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/kaita.nakamura/Documents/temporal/.venv/lib/python3.12/site-packages/google/genai/_api_client.py\", line 1563, in _async_request_once\n    client_response = await self._async_httpx_client.request(  # type: ignore[union-attr]\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/kaita.nakamura/Documents/temporal/.venv/lib/python3.12/site-packages/httpx/_client.py\", line 1540, in request\n    return await self.send(request, auth=auth, follow_redirec",
+						"applicationFailureInfo": {
+							"type": "ConnectError"
+						}
+					},
+					"serverFailureInfo": {}
+				},
+				"workerVersion": {
+					"buildId": "328ea20f0a8fc6e1084a78f640134345"
+				}
+			}
+		},
+		{
+			"eventId": "31",
+			"eventTime": "2026-06-06T01:34:23.555558Z",
+			"eventType": "EVENT_TYPE_ACTIVITY_TASK_COMPLETED",
+			"taskId": "1048840",
+			"activityTaskCompletedEventAttributes": {
+				"result": {
+					"payloads": [
+						{
+							"metadata": {
+								"encoding": "json/plain"
+							},
+							"data": {
+								"text": "I've located you in Shinjuku, Tokyo, Japan based on your IP address. \n\nUnfortunately, my weather alert tool only supports US states, so I cannot check for local alerts in your area.",
+								"function_calls": [],
+								"raw_parts": [
+									{
+										"mediaResolution": null,
+										"codeExecutionResult": null,
+										"executableCode": null,
+										"fileData": null,
+										"functionCall": null,
+										"functionResponse": null,
+										"inlineData": null,
+										"text": "I've located you in Shinjuku, Tokyo, Japan based on your IP address. \n\nUnfortunately, my weather alert tool only supports US states, so I cannot check for local alerts in your area.",
+										"thought": null,
+										"thoughtSignature": "Eq0OCqoOAQw51sefwTdgvFbc2j9F1bUXy_unwlHYdXcGIC4pOOZYCZMCx_P2GzMPwcwzKtFWvqo2pY9xSlQ4uCTsjSz8MMdFyZE-fMiWtjLlH_is0EoFLaLA55_whVHiNSaXHqWr2D1RV983Is_juy03ad4AzpVstpr5_BNS2aNrtRry3E_TX5Nof4WkzmxHV_B374y9aUN9V5-4wWix-6sYEbBhGUqTYp9HUCnr2W7Scw1mSVS7w7MwRbUhy6myhsyd2Mctyopo42MAVz67ynuxnhF8xXPVzKhVJT21YBgrDMiOIRxpCiG4DEHPCVmSnEW_b_yew10MEU9ctTx6FPQ598cvzx0LOciFhRPVbBX4OwPApQvoXRwIXdKZvArhhtxcORUZgfftuaAq2Ks63sjWzaAqWlwv0vIEvps716nYBRg5-pc7C3JLFlmbpF2swlwDisFcoJDNRsDYaBzQbPqYXNmPe7iMhm21Wktsgj8ySYp7ztib8yCh6B1KHiJVrYCQASGkUO_gJCgvbwQYREcS8GS33hmxoV5tsRjbfNEh7VqTSqm-sdgRK9vtae7QYs40bgvwYmIWAB0ZvA852bS3ecN0ExOG1V29aT50Wo-lch8xGkTg1ytiOcNvtN96CF9760QEic3zE3F2LLIIahQUDjkap5dD6IYY35ZLnc7CXw7NOpMM-wQWEWus4e2C5tevdsAlT1IKxIodrhkENX0r-1dUE16CkdYUmK_zLmiGHhteHEq0jJ3PLM6SLeLFAy9sRUHbQaKF1W_Eaq2lduVgrjUB8nnJpnA24hSxQuSwvMgAfiM18i5QUts1moUkYqRTB5oeqgC3Nqi9ezY9PL2Dom8busSA9hWEuL6HDaMv9ibPa6FWanG3nUx7Y6EWrxys1nVGESZFjqTT1gh9gCX7h_qvXjl6R8Rz4tYdDPg2pY5iJtrUkuTLFi0Y2HGmg0ezcuOwOq59Yw3K8nzcUkWlMg0lxNbSuWyMiRELCXpF3SWCwO5LApRu5ujBMrYqGOXU4SF3BJNZx9oN4PFUbNe7FYZI1KelQWo6CzjkyDFYOBXHHzAhS0dohwGSsy2hAy7h14GhblqV2nomloPbDJAqPExSsEiZMOVXV8RujjZZI38VSTbs2GDqCinL-e5QyHK5bKp1EMY1oTC-wZ6ObPjX-tMbHMh8Sjug26ToxMTt9Tj16CUO1-RrPPMa9UBncSrTv9HqSPUXYnDIsB40t9AizxXM5wQkoa7YGurqmQ5dBVkqN3uyYbX_by7qBY1y2XEynPWwQ7iDa-i0T87OnS1GVktXxW1VVDJsFyOV0KED7k4_AVQ4qG1SJ3xJgFh1GfkYVXC8TjwBibdhwAut9u75j8gJslzvnsQXiSDzYBH9a17WYkBsMoR-vtubHFcBWz7nGu8-9E2zIpQI12emApT-cm4zkHAmqInjLqxo_T-Ut--yd2F1PSGxzWzOUKUU8SHwY5fWUKj_bFgIltzCC0KTv-qSmUl6zQy5a9_4cbKVsPjT7tgW-q-_Mk75C7mqhQbG2iNABUhsriEj3lFQIAS5zgLR3KYGuHt732RQl_P42cVEh8Yx13W-poOnEtaZ3yPgSNxQqEpDn3J1rrjuKv48vA-6uexlsQH3XxggPSCfrIFkcz2SDHNO05SfEuELBrGfiSdyIeWpLyG6ZekJRFf6hKo0Ac3yrHkQbHVLV-OozoqrYU__BhADCq4qKBaswe4erQcJj5x95Or679Qa7WpxqCXIF_lX_h5Vx6pW_NEVuieJWrFVTSTm8PbGiIWT1Lr0DfyGLwnNjmM0JMCUFMNxXgreHquw_z-d9hVOovcgv93Ue9rIEDSFVljOiam-QWPYzdLFXCYpJgHaDEasSvn574yjpRbqz-6boTyPdnoetayCvHRHk1Zsi9lEH3sTCXie-nlnBXfRZZQsrLh7ot3rgIJR8DxVw0-iyLkGQmhO6LLbSfHxUrfyVGgSHlpTQSdPsvhlW64kLCVvOhai5rniaHTRyaz6aR86P9gG1d5HxAzTAmXM7tv-WjhiqBBwCn5S3elldLzV43xnf9xqp12NWdWwe26GeTacGFS4VDlAAvobZ8YwAqhAtt0IB422KTSJyoqFaOEwVN5H_6E6zW1cWKIn4x_2cprJjGAOGt2qZXxWI5KpOOqKXtGonj6yoCAm3DRECGQISedRvLD3Do7AAVr_BtN0N1BF1cParSPJWF2lSYTX6cAtNDKBPLsumg9dkbC0WTjM39WPYxZFCBO1NZR11_JC0rnCbKTQRpcOWQrEWt-EuBPqRKYKMz-SSgEqzbaY-0SKQrHeey8r7hnFvIPfFNT80SDAPP0hshb8giBFtz0SnmU8fEdcQULMb6kZKsdOCYEYcXawlnbqZGCcsFLbAbPTmHIi1Cx9ycwMty1q-RP5VpWNVJmlhkA3jWsL0HSe2HhEA_C_o5Yujw==",
+										"videoMetadata": null,
+										"toolCall": null,
+										"toolResponse": null,
+										"partMetadata": null
+									}
+								]
+							}
+						}
+					]
+				},
+				"scheduledEventId": "29",
+				"startedEventId": "30",
+				"identity": "54779@pN-mac-0074"
+			}
+		},
+		{
+			"eventId": "32",
+			"eventTime": "2026-06-06T01:34:23.555578Z",
+			"eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+			"taskId": "1048841",
+			"workflowTaskScheduledEventAttributes": {
+				"taskQueue": {
+					"name": "54779@pN-mac-0074-8b379222642f4f8d91b3774e29a53038",
+					"kind": "TASK_QUEUE_KIND_STICKY",
+					"normalName": "gemini-agent-python-task-queue"
+				},
+				"startToCloseTimeout": "10s",
+				"attempt": 1
+			}
+		},
+		{
+			"eventId": "33",
+			"eventTime": "2026-06-06T01:34:23.558275Z",
+			"eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+			"taskId": "1048845",
+			"workflowTaskStartedEventAttributes": {
+				"scheduledEventId": "32",
+				"identity": "54779@pN-mac-0074",
+				"requestId": "104f9718-8983-48d8-98af-2c8bcffb384d",
+				"historySizeBytes": "30144",
+				"workerVersion": {
+					"buildId": "328ea20f0a8fc6e1084a78f640134345"
+				}
+			}
+		},
+		{
+			"eventId": "34",
+			"eventTime": "2026-06-06T01:34:23.562857Z",
+			"eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+			"taskId": "1048849",
+			"workflowTaskCompletedEventAttributes": {
+				"scheduledEventId": "32",
+				"startedEventId": "33",
+				"identity": "54779@pN-mac-0074",
+				"workerVersion": {
+					"buildId": "328ea20f0a8fc6e1084a78f640134345"
+				},
+				"sdkMetadata": {},
+				"meteringMetadata": {}
+			}
+		},
+		{
+			"eventId": "35",
+			"eventTime": "2026-06-06T01:34:23.562892Z",
+			"eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_COMPLETED",
+			"taskId": "1048850",
+			"workflowExecutionCompletedEventAttributes": {
+				"result": {
+					"payloads": [
+						{
+							"metadata": {
+								"encoding": "json/plain"
+							},
+							"data": "I've located you in Shinjuku, Tokyo, Japan based on your IP address. \n\nUnfortunately, my weather alert tool only supports US states, so I cannot check for local alerts in your area."
+						}
+					]
+				},
+				"workflowTaskCompletedEventId": "34"
+			}
+		}
+	]
+}

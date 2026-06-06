@@ -1,0 +1,1082 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-06-05T23:51:35.095450Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1048717",
+      "workflowExecutionStartedEventAttributes": {
+        "workflowType": {
+          "name": "AgentWorkflow"
+        },
+        "taskQueue": {
+          "name": "gemini-agent-python-task-queue",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "input": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "json/plain"
+              },
+              "data": "are there any weather alerts for New York?"
+            }
+          ]
+        },
+        "workflowTaskTimeout": "10s",
+        "originalExecutionRunId": "019e9a33-03b7-76d9-906f-b50321e075af",
+        "identity": "47336@pN-mac-0074",
+        "firstExecutionRunId": "019e9a33-03b7-76d9-906f-b50321e075af",
+        "attempt": 1,
+        "firstWorkflowTaskBackoff": "0s",
+        "workflowId": "gemini-agent-id-331fa224-affa-4b7f-8733-32ac02df84ae",
+        "priority": {}
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-06-05T23:51:35.095486Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1048718",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "gemini-agent-python-task-queue",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-06-05T23:51:35.096552Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1048723",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "2",
+        "identity": "34735@pN-mac-0074",
+        "requestId": "3693b7d4-a0bb-4c04-9fe7-e70f63d21953",
+        "historySizeBytes": "385",
+        "workerVersion": {
+          "buildId": "c24a6f1b957a87d5a0ccb2a0e0d209a4"
+        }
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-06-05T23:51:35.104885Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1048727",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "2",
+        "startedEventId": "3",
+        "identity": "34735@pN-mac-0074",
+        "workerVersion": {
+          "buildId": "c24a6f1b957a87d5a0ccb2a0e0d209a4"
+        },
+        "sdkMetadata": {
+          "coreUsedFlags": [
+            2,
+            1,
+            3
+          ],
+          "sdkName": "temporal-python",
+          "sdkVersion": "1.27.2"
+        },
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "5",
+      "eventTime": "2026-06-05T23:51:35.104912Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_SCHEDULED",
+      "taskId": "1048728",
+      "activityTaskScheduledEventAttributes": {
+        "activityId": "1",
+        "activityType": {
+          "name": "generate_content"
+        },
+        "taskQueue": {
+          "name": "gemini-agent-python-task-queue",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "header": {},
+        "input": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "json/plain"
+              },
+              "data": {
+                "model": "gemini-3.5-flash",
+                "system_instruction": "\nYou are a helpful agent that can use tools to help the user.\nYou will be given an input from the user and a list of tools to use.\nYou may or may not need to use the tools to satisfy the user ask.\nIf no tools are needed, respond in haikus.\n",
+                "contents": [
+                  {
+                    "parts": [
+                      {
+                        "mediaResolution": null,
+                        "codeExecutionResult": null,
+                        "executableCode": null,
+                        "fileData": null,
+                        "functionCall": null,
+                        "functionResponse": null,
+                        "inlineData": null,
+                        "text": "are there any weather alerts for New York?",
+                        "thought": null,
+                        "thoughtSignature": null,
+                        "videoMetadata": null,
+                        "toolCall": null,
+                        "toolResponse": null,
+                        "partMetadata": null
+                      }
+                    ],
+                    "role": "user"
+                  }
+                ],
+                "tools": [
+                  {
+                    "retrieval": null,
+                    "computerUse": null,
+                    "fileSearch": null,
+                    "googleSearch": null,
+                    "googleMaps": null,
+                    "codeExecution": null,
+                    "enterpriseWebSearch": null,
+                    "functionDeclarations": [
+                      {
+                        "description": "Get weather alerts for a US state.\n\nArgs:\n    request: The request object containing:\n        - state: Two-letter US state code (e.g. CA, NY)",
+                        "name": "get_weather_alerts",
+                        "parameters": {
+                          "additionalProperties": null,
+                          "defs": null,
+                          "ref": null,
+                          "anyOf": null,
+                          "default": null,
+                          "description": null,
+                          "enum": null,
+                          "example": null,
+                          "format": null,
+                          "items": null,
+                          "maxItems": null,
+                          "maxLength": null,
+                          "maxProperties": null,
+                          "maximum": null,
+                          "minItems": null,
+                          "minLength": null,
+                          "minProperties": null,
+                          "minimum": null,
+                          "nullable": null,
+                          "pattern": null,
+                          "properties": {
+                            "request": {
+                              "additionalProperties": null,
+                              "defs": null,
+                              "ref": null,
+                              "anyOf": null,
+                              "default": null,
+                              "description": null,
+                              "enum": null,
+                              "example": null,
+                              "format": null,
+                              "items": null,
+                              "maxItems": null,
+                              "maxLength": null,
+                              "maxProperties": null,
+                              "maximum": null,
+                              "minItems": null,
+                              "minLength": null,
+                              "minProperties": null,
+                              "minimum": null,
+                              "nullable": null,
+                              "pattern": null,
+                              "properties": {
+                                "state": {
+                                  "additionalProperties": null,
+                                  "defs": null,
+                                  "ref": null,
+                                  "anyOf": null,
+                                  "default": null,
+                                  "description": null,
+                                  "enum": null,
+                                  "example": null,
+                                  "format": null,
+                                  "items": null,
+                                  "maxItems": null,
+                                  "maxLength": null,
+                                  "maxProperties": null,
+                                  "maximum": null,
+                                  "minItems": null,
+                                  "minLength": null,
+                                  "minProperties": null,
+                                  "minimum": null,
+                                  "nullable": null,
+                                  "pattern": null,
+                                  "properties": null,
+                                  "propertyOrdering": null,
+                                  "required": null,
+                                  "title": null,
+                                  "type": "STRING"
+                                }
+                              },
+                              "propertyOrdering": null,
+                              "required": [
+                                "state"
+                              ],
+                              "title": null,
+                              "type": "OBJECT"
+                            }
+                          },
+                          "propertyOrdering": null,
+                          "required": [
+                            "request"
+                          ],
+                          "title": null,
+                          "type": "OBJECT"
+                        },
+                        "parametersJsonSchema": null,
+                        "response": null,
+                        "responseJsonSchema": null,
+                        "behavior": null
+                      },
+                      {
+                        "description": "Get the location information for an IP address including city, state, and country.\n\nArgs:\n    request: The request object containing:\n        - ipaddress: An IP address to look up",
+                        "name": "get_location_info",
+                        "parameters": {
+                          "additionalProperties": null,
+                          "defs": null,
+                          "ref": null,
+                          "anyOf": null,
+                          "default": null,
+                          "description": null,
+                          "enum": null,
+                          "example": null,
+                          "format": null,
+                          "items": null,
+                          "maxItems": null,
+                          "maxLength": null,
+                          "maxProperties": null,
+                          "maximum": null,
+                          "minItems": null,
+                          "minLength": null,
+                          "minProperties": null,
+                          "minimum": null,
+                          "nullable": null,
+                          "pattern": null,
+                          "properties": {
+                            "request": {
+                              "additionalProperties": null,
+                              "defs": null,
+                              "ref": null,
+                              "anyOf": null,
+                              "default": null,
+                              "description": null,
+                              "enum": null,
+                              "example": null,
+                              "format": null,
+                              "items": null,
+                              "maxItems": null,
+                              "maxLength": null,
+                              "maxProperties": null,
+                              "maximum": null,
+                              "minItems": null,
+                              "minLength": null,
+                              "minProperties": null,
+                              "minimum": null,
+                              "nullable": null,
+                              "pattern": null,
+                              "properties": {
+                                "ipaddress": {
+                                  "additionalProperties": null,
+                                  "defs": null,
+                                  "ref": null,
+                                  "anyOf": null,
+                                  "default": null,
+                                  "description": null,
+                                  "enum": null,
+                                  "example": null,
+                                  "format": null,
+                                  "items": null,
+                                  "maxItems": null,
+                                  "maxLength": null,
+                                  "maxProperties": null,
+                                  "maximum": null,
+                                  "minItems": null,
+                                  "minLength": null,
+                                  "minProperties": null,
+                                  "minimum": null,
+                                  "nullable": null,
+                                  "pattern": null,
+                                  "properties": null,
+                                  "propertyOrdering": null,
+                                  "required": null,
+                                  "title": null,
+                                  "type": "STRING"
+                                }
+                              },
+                              "propertyOrdering": null,
+                              "required": [
+                                "ipaddress"
+                              ],
+                              "title": null,
+                              "type": "OBJECT"
+                            }
+                          },
+                          "propertyOrdering": null,
+                          "required": [
+                            "request"
+                          ],
+                          "title": null,
+                          "type": "OBJECT"
+                        },
+                        "parametersJsonSchema": null,
+                        "response": null,
+                        "responseJsonSchema": null,
+                        "behavior": null
+                      },
+                      {
+                        "description": "Get the public IP address of the current machine.",
+                        "name": "get_ip_address",
+                        "parameters": null,
+                        "parametersJsonSchema": null,
+                        "response": null,
+                        "responseJsonSchema": null,
+                        "behavior": null
+                      }
+                    ],
+                    "googleSearchRetrieval": null,
+                    "parallelAiSearch": null,
+                    "urlContext": null,
+                    "mcpServers": null
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "scheduleToCloseTimeout": "0s",
+        "scheduleToStartTimeout": "0s",
+        "startToCloseTimeout": "60s",
+        "heartbeatTimeout": "0s",
+        "workflowTaskCompletedEventId": "4",
+        "retryPolicy": {
+          "initialInterval": "1s",
+          "backoffCoefficient": 2,
+          "maximumInterval": "100s"
+        },
+        "useWorkflowBuildId": true,
+        "priority": {}
+      }
+    },
+    {
+      "eventId": "6",
+      "eventTime": "2026-06-05T23:51:35.105740Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_STARTED",
+      "taskId": "1048734",
+      "activityTaskStartedEventAttributes": {
+        "scheduledEventId": "5",
+        "identity": "34735@pN-mac-0074",
+        "requestId": "fdab6319-7b9c-4d4f-8709-22030ebeee48",
+        "attempt": 1,
+        "workerVersion": {
+          "buildId": "c24a6f1b957a87d5a0ccb2a0e0d209a4"
+        }
+      }
+    },
+    {
+      "eventId": "7",
+      "eventTime": "2026-06-05T23:51:47.499144Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_COMPLETED",
+      "taskId": "1048735",
+      "activityTaskCompletedEventAttributes": {
+        "result": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "json/plain"
+              },
+              "data": {
+                "text": null,
+                "function_calls": [
+                  {
+                    "name": "get_weather_alerts",
+                    "args": {
+                      "request": {
+                        "state": "NY"
+                      }
+                    }
+                  }
+                ],
+                "raw_parts": [
+                  {
+                    "mediaResolution": null,
+                    "codeExecutionResult": null,
+                    "executableCode": null,
+                    "fileData": null,
+                    "functionCall": {
+                      "id": "ozb35u4b",
+                      "args": {
+                        "request": {
+                          "state": "NY"
+                        }
+                      },
+                      "name": "get_weather_alerts",
+                      "partialArgs": null,
+                      "willContinue": null
+                    },
+                    "functionResponse": null,
+                    "inlineData": null,
+                    "text": null,
+                    "thought": null,
+                    "thoughtSignature": "EsYECsMEAQw51sd3Hawd5WIGzd0WRX82Kyw99bmEyu-cLD5MgpTq0vgdvNIF0GpqdQSI9DlT4lafW8udLktu4r8M87Bib89NFjPOkGTXjoj3sqS3eRgdMw3p-JM0f81dmfA6xWv3tsFIucJMy5UvIf-mHCjvjFAx3_Lln9Mt98TwEnftw4f75aXhq_5B9YHh6Nvv-CNPT52ZlV7M_AW84-kkLUxRTjqPnIgmYOLBSeWcES9yeRYBoNtRnTQzJtyNBben8qQxAxmLO1qh3zUu72Bo52NCFJ7ntY2NB2NcQSdxHglolN_xJUx9G1nCBbDEiY0sRFNqhbcdIvWdfyYx-205q9luk5A0YhN4_71wzOc2YlcZVpBG5a0kvoJjoypn_8mpmXh-4VRRWCpHJvLSPJdvgiZu8hRubMyWnuDMM8AfWDeQZuKJ3Al9bSWV5Ys1yI1-BOasF1CTN7yxf-Lw5RwPJTaFp8h9_ULlmwUNgGWA8pFhBWZxx9-i3aFgBac2th79hYW6sAyifh2oVd_rQ9XoAnN5SDy68sBawCqazB_ivqRiSpDPQLQvyi8lFjkhfbjovncVrdLn-PmeI70akEbt2W3K-wvWqZXw5h4aJne7ZH_zjJSgKCA0xE0MKLmoMGqZFqL6S-zolPk6ntiJNz7H31Oha7b-x_VD0ru-8uIjiKmH-Rk-kC9JnSrP3CLxVOcmiVfkxDjXlFAhUE4sZVugAEntPBLqd6rP_DN5cfx9OvPUcC6Jnfkm_Rg5IPEs9cJIC8asM6X_",
+                    "videoMetadata": null,
+                    "toolCall": null,
+                    "toolResponse": null,
+                    "partMetadata": null
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "scheduledEventId": "5",
+        "startedEventId": "6",
+        "identity": "34735@pN-mac-0074"
+      }
+    },
+    {
+      "eventId": "8",
+      "eventTime": "2026-06-05T23:51:47.499156Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1048736",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "34735@pN-mac-0074-3ad2a51642a24fffa749602ecd8885bb",
+          "kind": "TASK_QUEUE_KIND_STICKY",
+          "normalName": "gemini-agent-python-task-queue"
+        },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "9",
+      "eventTime": "2026-06-05T23:51:47.501148Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1048740",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "8",
+        "identity": "34735@pN-mac-0074",
+        "requestId": "c80eb1af-a0ad-4925-9756-dcc291c70f0f",
+        "historySizeBytes": "6645",
+        "workerVersion": {
+          "buildId": "c24a6f1b957a87d5a0ccb2a0e0d209a4"
+        }
+      }
+    },
+    {
+      "eventId": "10",
+      "eventTime": "2026-06-05T23:51:47.505273Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1048744",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "8",
+        "startedEventId": "9",
+        "identity": "34735@pN-mac-0074",
+        "workerVersion": {
+          "buildId": "c24a6f1b957a87d5a0ccb2a0e0d209a4"
+        },
+        "sdkMetadata": {},
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "11",
+      "eventTime": "2026-06-05T23:51:47.505299Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_SCHEDULED",
+      "taskId": "1048745",
+      "activityTaskScheduledEventAttributes": {
+        "activityId": "2",
+        "activityType": {
+          "name": "get_weather_alerts"
+        },
+        "taskQueue": {
+          "name": "gemini-agent-python-task-queue",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "header": {},
+        "input": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "json/plain"
+              },
+              "data": {
+                "request": {
+                  "state": "NY"
+                }
+              }
+            }
+          ]
+        },
+        "scheduleToCloseTimeout": "0s",
+        "scheduleToStartTimeout": "0s",
+        "startToCloseTimeout": "30s",
+        "heartbeatTimeout": "0s",
+        "workflowTaskCompletedEventId": "10",
+        "retryPolicy": {
+          "initialInterval": "1s",
+          "backoffCoefficient": 2,
+          "maximumInterval": "100s"
+        },
+        "useWorkflowBuildId": true,
+        "priority": {}
+      }
+    },
+    {
+      "eventId": "12",
+      "eventTime": "2026-06-05T23:51:47.506269Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_STARTED",
+      "taskId": "1048750",
+      "activityTaskStartedEventAttributes": {
+        "scheduledEventId": "11",
+        "identity": "34735@pN-mac-0074",
+        "requestId": "c6b128f7-d78c-4308-8960-dc9ce9211895",
+        "attempt": 1,
+        "workerVersion": {
+          "buildId": "c24a6f1b957a87d5a0ccb2a0e0d209a4"
+        }
+      }
+    },
+    {
+      "eventId": "13",
+      "eventTime": "2026-06-05T23:51:47.900085Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_COMPLETED",
+      "taskId": "1048751",
+      "activityTaskCompletedEventAttributes": {
+        "result": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "json/plain"
+              },
+              "data": "{\"@context\": [\"https://geojson.org/geojson-ld/geojson-context.jsonld\", {\"@version\": \"1.1\", \"wx\": \"https://api.weather.gov/ontology#\", \"@vocab\": \"https://api.weather.gov/ontology#\"}], \"type\": \"FeatureCollection\", \"features\": [{\"id\": \"https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1e88b201aa0c6dbca24f903a624fe627c02f88de.003.1\", \"type\": \"Feature\", \"geometry\": null, \"properties\": {\"@id\": \"https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1e88b201aa0c6dbca24f903a624fe627c02f88de.003.1\", \"@type\": \"wx:Alert\", \"id\": \"urn:oid:2.49.0.1.840.0.1e88b201aa0c6dbca24f903a624fe627c02f88de.003.1\", \"areaDesc\": \"Rockland; Northern Westchester; Southern Westchester; New York (Manhattan); Bronx; Richmond (Staten Is.); Kings (Brooklyn); Northwest Suffolk; Northeast Suffolk; Southwest Suffolk; Southeast Suffolk; Northern Queens; Northern Nassau; Southern Queens; Southern Nassau\", \"geocode\": {\"SAME\": [\"036087\", \"036119\", \"036061\", \"036005\", \"036085\", \"036047\", \"036103\", \"036081\", \"036059\"], \"UGC\": [\"NYZ069\", \"NYZ070\", \"NYZ071\", \"NYZ072\", \"NYZ073\", \"NYZ074\", \"NYZ075\", \"NYZ078\", \"NYZ079\", \"NYZ080\", \"NYZ081\", \"NYZ176\", \"NYZ177\", \"NYZ178\", \"NYZ179\"]}, \"affectedZones\": [\"https://api.weather.gov/zones/forecast/NYZ069\", \"https://api.weather.gov/zones/forecast/NYZ070\", \"https://api.weather.gov/zones/forecast/NYZ071\", \"https://api.weather.gov/zones/forecast/NYZ072\", \"https://api.weather.gov/zones/forecast/NYZ073\", \"https://api.weather.gov/zones/forecast/NYZ074\", \"https://api.weather.gov/zones/forecast/NYZ075\", \"https://api.weather.gov/zones/forecast/NYZ078\", \"https://api.weather.gov/zones/forecast/NYZ079\", \"https://api.weather.gov/zones/forecast/NYZ080\", \"https://api.weather.gov/zones/forecast/NYZ081\", \"https://api.weather.gov/zones/forecast/NYZ176\", \"https://api.weather.gov/zones/forecast/NYZ177\", \"https://api.weather.gov/zones/forecast/NYZ178\", \"https://api.weather.gov/zones/forecast/NYZ179\"], \"references\": [], \"sent\": \"2026-06-05T15:41:00-04:00\", \"effective\": \"2026-06-05T15:41:00-04:00\", \"onset\": \"2026-06-05T15:41:00-04:00\", \"expires\": \"2026-06-05T23:00:00-04:00\", \"ends\": null, \"status\": \"Actual\", \"messageType\": \"Alert\", \"category\": \"Met\", \"severity\": \"Unknown\", \"certainty\": \"Unknown\", \"urgency\": \"Unknown\", \"event\": \"Air Quality Alert\", \"sender\": \"w-nws.webmaster@noaa.gov\", \"senderName\": \"NWS Upton NY\", \"headline\": \"Air Quality Alert issued June 5 at 3:41PM EDT by NWS Upton NY\", \"description\": \"The New York State Department of Environmental Conservation has\\nissued an Air Quality Health Advisory for the following counties:\\n\\nNew York, Bronx, Kings, Queens, Richmond, Nassau, Suffolk,\\nWestchester, Rockland.\\n\\nuntil 11 PM EDT this evening, and from 11 AM to 11 PM EDT Saturday.\\n\\nAir quality levels in outdoor air are predicted to be greater than\\nan Air Quality Index value of 100 for the pollutant of Ground Level\\nOzone. The Air Quality Index, or AQI, was created as an easy way to\\ncorrelate levels of different pollutants to one scale. The higher\\nthe AQI value, the greater the health concern.\\n\\nWhen pollution levels are elevated, the New York State Department of\\nHealth recommends that individuals consider limiting strenuous\\noutdoor physical activity to reduce the risk of adverse health\\neffects. People who may be especially sensitive to the effects of\\nelevated levels of pollutants include the very young, and those with\\npreexisting respiratory problems such as asthma or heart disease.\\nThose with symptoms should consider consulting their personal\\nphysician.\\n\\nFor additional information, please visit the New York State\\nDepartment of Environmental Conservation website at,\\nhttps://on.ny.gov/nyaqi, or call the Air Quality Hotline at\\n1 800 5 3 5, 1 3 4 5.\", \"instruction\": null, \"response\": \"Monitor\", \"note\": \"Non-Weather Emergency Message. Not sent to IPAWS.\", \"parameters\": {\"AWIPSidentifier\": [\"AQAOKX\"], \"WMOidentifier\": [\"AEUS71 KOKX 051941\"], \"NWSheadline\": [\"AIR QUALITY ALERT IN EFFECT UNTIL 11 PM EDT THIS EVENING... ...AIR QUALITY ALERT IN EFFECT FROM 11 AM TO 11 PM EDT SATURDAY\"], \"BLOCKCHANNEL\": [\"EAS\", \"NWEM\", \"CMAS\"]}, \"scope\": \"Public\", \"code\": \"IPAWSv1.0\", \"language\": \"en-US\", \"web\": \"http://www.weather.gov\", \"eventCode\": {\"SAME\": [\"NWS\"], \"NationalWeatherService\": [\"AQA\"]}}}, {\"id\": \"https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.58f345a1bd20d933df4694e293234632c3bb3d93.001.1\", \"type\": \"Feature\", \"geometry\": null, \"properties\": {\"@id\": \"https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.58f345a1bd20d933df4694e293234632c3bb3d93.001.1\", \"@type\": \"wx:Alert\", \"id\": \"urn:oid:2.49.0.1.840.0.58f345a1bd20d933df4694e293234632c3bb3d93.001.1\", \"areaDesc\": \"Kings (Brooklyn); Southwest Suffolk; Southeast Suffolk; Southern Queens; Southern Nassau\", \"geocode\": {\"SAME\": [\"036047\", \"036103\", \"036081\", \"036059\"], \"UGC\": [\"NYZ075\", \"NYZ080\", \"NYZ081\", \"NYZ178\", \"NYZ179\"]}, \"affectedZones\": [\"https://api.weather.gov/zones/forecast/NYZ075\", \"https://api.weather.gov/zones/forecast/NYZ080\", \"https://api.weather.gov/zones/forecast/NYZ081\", \"https://api.weather.gov/zones/forecast/NYZ178\", \"https://api.weather.gov/zones/forecast/NYZ179\"], \"references\": [], \"sent\": \"2026-06-05T14:58:00-04:00\", \"effective\": \"2026-06-05T14:58:00-04:00\", \"onset\": \"2026-06-06T06:00:00-04:00\", \"expires\": \"2026-06-06T05:00:00-04:00\", \"ends\": \"2026-06-06T21:00:00-04:00\", \"status\": \"Actual\", \"messageType\": \"Alert\", \"category\": \"Met\", \"severity\": \"Moderate\", \"certainty\": \"Likely\", \"urgency\": \"Expected\", \"event\": \"Rip Current Statement\", \"sender\": \"w-nws.webmaster@noaa.gov\", \"senderName\": \"NWS Upton NY\", \"headline\": \"Rip Current Statement issued June 5 at 2:58PM EDT until June 6 at 9:00PM EDT by NWS Upton NY\", \"description\": \"* WHAT...Dangerous rip currents expected.\\n\\n* WHERE...Kings (Brooklyn), Southwest Suffolk, Southeast Suffolk,\\nSouthern Queens and Southern Nassau Counties along the ocean\\nbeaches.\\n\\n* WHEN...From Saturday morning through Saturday evening.\\n\\n* IMPACTS...Life-threatening rip currents are likely for all\\npeople entering the surf zone. Anyone visiting the beaches\\nshould stay out of the surf. Rip currents can sweep even the\\nbest swimmers away from shore into deeper water.\", \"instruction\": \"If you enter the surf zone, always have a flotation device with\\nyou and swim near a lifeguard. If caught in a rip current, relax\\nand float, and do not swim against the current. If able, swim in\\na direction following the shoreline. If unable to escape, face\\nthe shore and yell or wave for help.\", \"response\": \"Avoid\", \"note\": null, \"parameters\": {\"AWIPSidentifier\": [\"CFWOKX\"], \"WMOidentifier\": [\"WHUS41 KOKX 051858\"], \"NWSheadline\": [\"HIGH RIP CURRENT RISK IN EFFECT FROM SATURDAY MORNING THROUGH SATURDAY EVENING\"], \"BLOCKCHANNEL\": [\"EAS\", \"NWEM\", \"CMAS\"], \"VTEC\": [\"/O.NEW.KOKX.RP.S.0002.260606T1000Z-260607T0100Z/\"], \"eventEndingTime\": [\"2026-06-06T21:00:00-04:00\"]}, \"scope\": \"Public\", \"code\": \"IPAWSv1.0\", \"language\": \"en-US\", \"web\": \"http://www.weather.gov\", \"eventCode\": {\"SAME\": [\"NWS\"], \"NationalWeatherService\": [\"RPS\"]}}}, {\"id\": \"https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.091c1f699d2233c4b1a1a081c263f25762ca7682.003.1\", \"type\": \"Feature\", \"geometry\": null, \"properties\": {\"@id\": \"https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.091c1f699d2233c4b1a1a081c263f25762ca7682.003.1\", \"@type\": \"wx:Alert\", \"id\": \"urn:oid:2.49.0.1.840.0.091c1f699d2233c4b1a1a081c263f25762ca7682.003.1\", \"areaDesc\": \"Rockland; Northern Westchester; Southern Westchester; New York (Manhattan); Bronx; Richmond (Staten Is.); Kings (Brooklyn); Northwest Suffolk; Northeast Suffolk; Southwest Suffolk; Southeast Suffolk; Northern Queens; Northern Nassau; Southern Queens; Southern Nassau\", \"geocode\": {\"SAME\": [\"036087\", \"036119\", \"036061\", \"036005\", \"036085\", \"036047\", \"036103\", \"036081\", \"036059\"], \"UGC\": [\"NYZ069\", \"NYZ070\", \"NYZ071\", \"NYZ072\", \"NYZ073\", \"NYZ074\", \"NYZ075\", \"NYZ078\", \"NYZ079\", \"NYZ080\", \"NYZ081\", \"NYZ176\", \"NYZ177\", \"NYZ178\", \"NYZ179\"]}, \"affectedZones\": [\"https://api.weather.gov/zones/forecast/NYZ069\", \"https://api.weather.gov/zones/forecast/NYZ070\", \"https://api.weather.gov/zones/forecast/NYZ071\", \"https://api.weather.gov/zones/forecast/NYZ072\", \"https://api.weather.gov/zones/forecast/NYZ073\", \"https://api.weather.gov/zones/forecast/NYZ074\", \"https://api.weather.gov/zones/forecast/NYZ075\", \"https://api.weather.gov/zones/forecast/NYZ078\", \"https://api.weather.gov/zones/forecast/NYZ079\", \"https://api.weather.gov/zones/forecast/NYZ080\", \"https://api.weather.gov/zones/forecast/NYZ081\", \"https://api.weather.gov/zones/forecast/NYZ176\", \"https://api.weather.gov/zones/forecast/NYZ177\", \"https://api.weather.gov/zones/forecast/NYZ178\", \"https://api.weather.gov/zones/forecast/NYZ179\"], \"references\": [], \"sent\": \"2026-06-05T03:42:00-04:00\", \"effective\": \"2026-06-05T03:42:00-04:00\", \"onset\": \"2026-06-05T03:42:00-04:00\", \"expires\": \"2026-06-05T23:00:00-04:00\", \"ends\": null, \"status\": \"Actual\", \"messageType\": \"Alert\", \"category\": \"Met\", \"severity\": \"Unknown\", \"certainty\": \"Unknown\", \"urgency\": \"Unknown\", \"event\": \"Air Quality Alert\", \"sender\": \"w-nws.webmaster@noaa.gov\", \"senderName\": \"NWS Upton NY\", \"headline\": \"Air Quality Alert issued June 5 at 3:42AM EDT by NWS Upton NY\", \"description\": \"The New York State Department of Environmental Conservation has\\nissued an Air Quality Health Advisory for the following counties:\\n\\nNew York, Bronx, Kings, Queens, Richmond, Nassau, Suffolk,\\nWestchester, Rockland.\\n\\nfrom 11 AM to 11 PM EDT Friday.\\n\\nAir quality levels in outdoor air are predicted to be greater than\\nan Air Quality Index value of 100 for the pollutant of Ground Level\\nOzone. The Air Quality Index, or AQI, was created as an easy way to\\ncorrelate levels of different pollutants to one scale. The higher\\nthe AQI value, the greater the health concern.\\n\\nWhen pollution levels are elevated, the New York State Department of\\nHealth recommends that individuals consider limiting strenuous\\noutdoor physical activity to reduce the risk of adverse health\\neffects. People who may be especially sensitive to the effects of\\nelevated levels of pollutants include the very young, and those with\\npreexisting respiratory problems such as asthma or heart disease.\\nThose with symptoms should consider consulting their personal\\nphysician.\\n\\nFor additional information, please visit the New York State\\nDepartment of Environmental Conservation website at,\\nhttps://on.ny.gov/nyaqi, or call the Air Quality Hotline at\\n1 800 5 3 5, 1 3 4 5.\", \"instruction\": null, \"response\": \"Monitor\", \"note\": \"Non-Weather Emergency Message. Not sent to IPAWS.\", \"parameters\": {\"AWIPSidentifier\": [\"AQAOKX\"], \"WMOidentifier\": [\"AEUS71 KOKX 050742\"], \"NWSheadline\": [\"AIR QUALITY ALERT IN EFFECT FROM 11 AM THIS MORNING TO 11 PM EDT THIS EVENING\"], \"BLOCKCHANNEL\": [\"EAS\", \"NWEM\", \"CMAS\"]}, \"scope\": \"Public\", \"code\": \"IPAWSv1.0\", \"language\": \"en-US\", \"web\": \"http://www.weather.gov\", \"eventCode\": {\"SAME\": [\"NWS\"], \"NationalWeatherService\": [\"AQA\"]}}}, {\"id\": \"https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cb7ab9e2dc034740184b20c5e09a62ee10d52204.003.1\", \"type\": \"Feature\", \"geometry\": null, \"properties\": {\"@id\": \"https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cb7ab9e2dc034740184b20c5e09a62ee10d52204.003.1\", \"@type\": \"wx:Alert\", \"id\": \"urn:oid:2.49.0.1.840.0.cb7ab9e2dc034740184b20c5e09a62ee10d52204.003.1\", \"areaDesc\": \"Rockland; Northern Westchester; Southern Westchester; New York (Manhattan); Bronx; Richmond (Staten Is.); Kings (Brooklyn); Northwest Suffolk; Northeast Suffolk; Southwest Suffolk; Southeast Suffolk; Northern Queens; Northern Nassau; Southern Queens; Southern Nassau\", \"geocode\": {\"SAME\": [\"036087\", \"036119\", \"036061\", \"036005\", \"036085\", \"036047\", \"036103\", \"036081\", \"036059\"], \"UGC\": [\"NYZ069\", \"NYZ070\", \"NYZ071\", \"NYZ072\", \"NYZ073\", \"NYZ074\", \"NYZ075\", \"NYZ078\", \"NYZ079\", \"NYZ080\", \"NYZ081\", \"NYZ176\", \"NYZ177\", \"NYZ178\", \"NYZ179\"]}, \"affectedZones\": [\"https://api.weather.gov/zones/forecast/NYZ069\", \"https://api.weather.gov/zones/forecast/NYZ070\", \"https://api.weather.gov/zones/forecast/NYZ071\", \"https://api.weather.gov/zones/forecast/NYZ072\", \"https://api.weather.gov/zones/forecast/NYZ073\", \"https://api.weather.gov/zones/forecast/NYZ074\", \"https://api.weather.gov/zones/forecast/NYZ075\", \"https://api.weather.gov/zones/forecast/NYZ078\", \"https://api.weather.gov/zones/forecast/NYZ079\", \"https://api.weather.gov/zones/forecast/NYZ080\", \"https://api.weather.gov/zones/forecast/NYZ081\", \"https://api.weather.gov/zones/forecast/NYZ176\", \"https://api.weather.gov/zones/forecast/NYZ177\", \"https://api.weather.gov/zones/forecast/NYZ178\", \"https://api.weather.gov/zones/forecast/NYZ179\"], \"references\": [], \"sent\": \"2026-06-04T15:15:00-04:00\", \"effective\": \"2026-06-04T15:15:00-04:00\", \"onset\": \"2026-06-04T15:15:00-04:00\", \"expires\": \"2026-06-05T23:00:00-04:00\", \"ends\": null, \"status\": \"Actual\", \"messageType\": \"Alert\", \"category\": \"Met\", \"severity\": \"Unknown\", \"certainty\": \"Unknown\", \"urgency\": \"Unknown\", \"event\": \"Air Quality Alert\", \"sender\": \"w-nws.webmaster@noaa.gov\", \"senderName\": \"NWS Upton NY\", \"headline\": \"Air Quality Alert issued June 4 at 3:15PM EDT by NWS Upton NY\", \"description\": \"The New York State Department of Environmental Conservation has\\nissued an Air Quality Health Advisory for the following counties:\\n\\nNew York, Bronx, Kings, Queens, Richmond, Nassau, Suffolk,\\nWestchester, Rockland.\\n\\nfrom 11 AM to 11 PM EDT Friday.\\n\\nAir quality levels in outdoor air are predicted to be greater than\\nan Air Quality Index value of 100 for the pollutant of Ground Level\\nOzone. The Air Quality Index, or AQI, was created as an easy way to\\ncorrelate levels of different pollutants to one scale. The higher\\nthe AQI value, the greater the health concern.\\n\\nWhen pollution levels are elevated, the New York State Department of\\nHealth recommends that individuals consider limiting strenuous\\noutdoor physical activity to reduce the risk of adverse health\\neffects. People who may be especially sensitive to the effects of\\nelevated levels of pollutants include the very young, and those with\\npreexisting respiratory problems such as asthma or heart disease.\\nThose with symptoms should consider consulting their personal\\nphysician.\\n\\nFor additional information, please visit the New York State\\nDepartment of Environmental Conservation website at,\\nhttps://on.ny.gov/nyaqi, or call the Air Quality Hotline at\\n1 800 5 3 5, 1 3 4 5.\", \"instruction\": null, \"response\": \"Monitor\", \"note\": \"Non-Weather Emergency Message. Not sent to IPAWS.\", \"parameters\": {\"AWIPSidentifier\": [\"AQAOKX\"], \"WMOidentifier\": [\"AEUS71 KOKX 041915\"], \"NWSheadline\": [\"AIR QUALITY ALERT IN EFFECT FROM 11 AM TO 11 PM EDT FRIDAY\"], \"BLOCKCHANNEL\": [\"EAS\", \"NWEM\", \"CMAS\"]}, \"scope\": \"Public\", \"code\": \"IPAWSv1.0\", \"language\": \"en-US\", \"web\": \"http://www.weather.gov\", \"eventCode\": {\"SAME\": [\"NWS\"], \"NationalWeatherService\": [\"AQA\"]}}}], \"title\": \"Current watches, warnings, and advisories for New York\", \"updated\": \"2026-06-05T23:51:01+00:00\"}"
+            }
+          ]
+        },
+        "scheduledEventId": "11",
+        "startedEventId": "12",
+        "identity": "34735@pN-mac-0074"
+      }
+    },
+    {
+      "eventId": "14",
+      "eventTime": "2026-06-05T23:51:47.900095Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1048752",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "34735@pN-mac-0074-3ad2a51642a24fffa749602ecd8885bb",
+          "kind": "TASK_QUEUE_KIND_STICKY",
+          "normalName": "gemini-agent-python-task-queue"
+        },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "15",
+      "eventTime": "2026-06-05T23:51:47.901847Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1048756",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "14",
+        "identity": "34735@pN-mac-0074",
+        "requestId": "cfbec7ce-12f5-4c45-9e9d-6c318d5439ce",
+        "historySizeBytes": "23401",
+        "workerVersion": {
+          "buildId": "c24a6f1b957a87d5a0ccb2a0e0d209a4"
+        }
+      }
+    },
+    {
+      "eventId": "16",
+      "eventTime": "2026-06-05T23:51:47.906224Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1048760",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "14",
+        "startedEventId": "15",
+        "identity": "34735@pN-mac-0074",
+        "workerVersion": {
+          "buildId": "c24a6f1b957a87d5a0ccb2a0e0d209a4"
+        },
+        "sdkMetadata": {},
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "17",
+      "eventTime": "2026-06-05T23:51:47.906250Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_SCHEDULED",
+      "taskId": "1048761",
+      "activityTaskScheduledEventAttributes": {
+        "activityId": "3",
+        "activityType": {
+          "name": "generate_content"
+        },
+        "taskQueue": {
+          "name": "gemini-agent-python-task-queue",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "header": {},
+        "input": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "json/plain"
+              },
+              "data": {
+                "model": "gemini-3.5-flash",
+                "system_instruction": "\nYou are a helpful agent that can use tools to help the user.\nYou will be given an input from the user and a list of tools to use.\nYou may or may not need to use the tools to satisfy the user ask.\nIf no tools are needed, respond in haikus.\n",
+                "contents": [
+                  {
+                    "parts": [
+                      {
+                        "mediaResolution": null,
+                        "codeExecutionResult": null,
+                        "executableCode": null,
+                        "fileData": null,
+                        "functionCall": null,
+                        "functionResponse": null,
+                        "inlineData": null,
+                        "text": "are there any weather alerts for New York?",
+                        "thought": null,
+                        "thoughtSignature": null,
+                        "videoMetadata": null,
+                        "toolCall": null,
+                        "toolResponse": null,
+                        "partMetadata": null
+                      }
+                    ],
+                    "role": "user"
+                  },
+                  {
+                    "parts": [
+                      {
+                        "mediaResolution": null,
+                        "codeExecutionResult": null,
+                        "executableCode": null,
+                        "fileData": null,
+                        "functionCall": {
+                          "id": "ozb35u4b",
+                          "args": {
+                            "request": {
+                              "state": "NY"
+                            }
+                          },
+                          "name": "get_weather_alerts",
+                          "partialArgs": null,
+                          "willContinue": null
+                        },
+                        "functionResponse": null,
+                        "inlineData": null,
+                        "text": null,
+                        "thought": null,
+                        "thoughtSignature": "EsYECsMEAQw51sd3Hawd5WIGzd0WRX82Kyw99bmEyu-cLD5MgpTq0vgdvNIF0GpqdQSI9DlT4lafW8udLktu4r8M87Bib89NFjPOkGTXjoj3sqS3eRgdMw3p-JM0f81dmfA6xWv3tsFIucJMy5UvIf-mHCjvjFAx3_Lln9Mt98TwEnftw4f75aXhq_5B9YHh6Nvv-CNPT52ZlV7M_AW84-kkLUxRTjqPnIgmYOLBSeWcES9yeRYBoNtRnTQzJtyNBben8qQxAxmLO1qh3zUu72Bo52NCFJ7ntY2NB2NcQSdxHglolN_xJUx9G1nCBbDEiY0sRFNqhbcdIvWdfyYx-205q9luk5A0YhN4_71wzOc2YlcZVpBG5a0kvoJjoypn_8mpmXh-4VRRWCpHJvLSPJdvgiZu8hRubMyWnuDMM8AfWDeQZuKJ3Al9bSWV5Ys1yI1-BOasF1CTN7yxf-Lw5RwPJTaFp8h9_ULlmwUNgGWA8pFhBWZxx9-i3aFgBac2th79hYW6sAyifh2oVd_rQ9XoAnN5SDy68sBawCqazB_ivqRiSpDPQLQvyi8lFjkhfbjovncVrdLn-PmeI70akEbt2W3K-wvWqZXw5h4aJne7ZH_zjJSgKCA0xE0MKLmoMGqZFqL6S-zolPk6ntiJNz7H31Oha7b-x_VD0ru-8uIjiKmH-Rk-kC9JnSrP3CLxVOcmiVfkxDjXlFAhUE4sZVugAEntPBLqd6rP_DN5cfx9OvPUcC6Jnfkm_Rg5IPEs9cJIC8asM6X_",
+                        "videoMetadata": null,
+                        "toolCall": null,
+                        "toolResponse": null,
+                        "partMetadata": null
+                      }
+                    ],
+                    "role": "model"
+                  },
+                  {
+                    "parts": [
+                      {
+                        "mediaResolution": null,
+                        "codeExecutionResult": null,
+                        "executableCode": null,
+                        "fileData": null,
+                        "functionCall": null,
+                        "functionResponse": {
+                          "willContinue": null,
+                          "scheduling": null,
+                          "parts": null,
+                          "id": null,
+                          "name": "get_weather_alerts",
+                          "response": {
+                            "result": "{\"@context\": [\"https://geojson.org/geojson-ld/geojson-context.jsonld\", {\"@version\": \"1.1\", \"wx\": \"https://api.weather.gov/ontology#\", \"@vocab\": \"https://api.weather.gov/ontology#\"}], \"type\": \"FeatureCollection\", \"features\": [{\"id\": \"https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1e88b201aa0c6dbca24f903a624fe627c02f88de.003.1\", \"type\": \"Feature\", \"geometry\": null, \"properties\": {\"@id\": \"https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1e88b201aa0c6dbca24f903a624fe627c02f88de.003.1\", \"@type\": \"wx:Alert\", \"id\": \"urn:oid:2.49.0.1.840.0.1e88b201aa0c6dbca24f903a624fe627c02f88de.003.1\", \"areaDesc\": \"Rockland; Northern Westchester; Southern Westchester; New York (Manhattan); Bronx; Richmond (Staten Is.); Kings (Brooklyn); Northwest Suffolk; Northeast Suffolk; Southwest Suffolk; Southeast Suffolk; Northern Queens; Northern Nassau; Southern Queens; Southern Nassau\", \"geocode\": {\"SAME\": [\"036087\", \"036119\", \"036061\", \"036005\", \"036085\", \"036047\", \"036103\", \"036081\", \"036059\"], \"UGC\": [\"NYZ069\", \"NYZ070\", \"NYZ071\", \"NYZ072\", \"NYZ073\", \"NYZ074\", \"NYZ075\", \"NYZ078\", \"NYZ079\", \"NYZ080\", \"NYZ081\", \"NYZ176\", \"NYZ177\", \"NYZ178\", \"NYZ179\"]}, \"affectedZones\": [\"https://api.weather.gov/zones/forecast/NYZ069\", \"https://api.weather.gov/zones/forecast/NYZ070\", \"https://api.weather.gov/zones/forecast/NYZ071\", \"https://api.weather.gov/zones/forecast/NYZ072\", \"https://api.weather.gov/zones/forecast/NYZ073\", \"https://api.weather.gov/zones/forecast/NYZ074\", \"https://api.weather.gov/zones/forecast/NYZ075\", \"https://api.weather.gov/zones/forecast/NYZ078\", \"https://api.weather.gov/zones/forecast/NYZ079\", \"https://api.weather.gov/zones/forecast/NYZ080\", \"https://api.weather.gov/zones/forecast/NYZ081\", \"https://api.weather.gov/zones/forecast/NYZ176\", \"https://api.weather.gov/zones/forecast/NYZ177\", \"https://api.weather.gov/zones/forecast/NYZ178\", \"https://api.weather.gov/zones/forecast/NYZ179\"], \"references\": [], \"sent\": \"2026-06-05T15:41:00-04:00\", \"effective\": \"2026-06-05T15:41:00-04:00\", \"onset\": \"2026-06-05T15:41:00-04:00\", \"expires\": \"2026-06-05T23:00:00-04:00\", \"ends\": null, \"status\": \"Actual\", \"messageType\": \"Alert\", \"category\": \"Met\", \"severity\": \"Unknown\", \"certainty\": \"Unknown\", \"urgency\": \"Unknown\", \"event\": \"Air Quality Alert\", \"sender\": \"w-nws.webmaster@noaa.gov\", \"senderName\": \"NWS Upton NY\", \"headline\": \"Air Quality Alert issued June 5 at 3:41PM EDT by NWS Upton NY\", \"description\": \"The New York State Department of Environmental Conservation has\\nissued an Air Quality Health Advisory for the following counties:\\n\\nNew York, Bronx, Kings, Queens, Richmond, Nassau, Suffolk,\\nWestchester, Rockland.\\n\\nuntil 11 PM EDT this evening, and from 11 AM to 11 PM EDT Saturday.\\n\\nAir quality levels in outdoor air are predicted to be greater than\\nan Air Quality Index value of 100 for the pollutant of Ground Level\\nOzone. The Air Quality Index, or AQI, was created as an easy way to\\ncorrelate levels of different pollutants to one scale. The higher\\nthe AQI value, the greater the health concern.\\n\\nWhen pollution levels are elevated, the New York State Department of\\nHealth recommends that individuals consider limiting strenuous\\noutdoor physical activity to reduce the risk of adverse health\\neffects. People who may be especially sensitive to the effects of\\nelevated levels of pollutants include the very young, and those with\\npreexisting respiratory problems such as asthma or heart disease.\\nThose with symptoms should consider consulting their personal\\nphysician.\\n\\nFor additional information, please visit the New York State\\nDepartment of Environmental Conservation website at,\\nhttps://on.ny.gov/nyaqi, or call the Air Quality Hotline at\\n1 800 5 3 5, 1 3 4 5.\", \"instruction\": null, \"response\": \"Monitor\", \"note\": \"Non-Weather Emergency Message. Not sent to IPAWS.\", \"parameters\": {\"AWIPSidentifier\": [\"AQAOKX\"], \"WMOidentifier\": [\"AEUS71 KOKX 051941\"], \"NWSheadline\": [\"AIR QUALITY ALERT IN EFFECT UNTIL 11 PM EDT THIS EVENING... ...AIR QUALITY ALERT IN EFFECT FROM 11 AM TO 11 PM EDT SATURDAY\"], \"BLOCKCHANNEL\": [\"EAS\", \"NWEM\", \"CMAS\"]}, \"scope\": \"Public\", \"code\": \"IPAWSv1.0\", \"language\": \"en-US\", \"web\": \"http://www.weather.gov\", \"eventCode\": {\"SAME\": [\"NWS\"], \"NationalWeatherService\": [\"AQA\"]}}}, {\"id\": \"https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.58f345a1bd20d933df4694e293234632c3bb3d93.001.1\", \"type\": \"Feature\", \"geometry\": null, \"properties\": {\"@id\": \"https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.58f345a1bd20d933df4694e293234632c3bb3d93.001.1\", \"@type\": \"wx:Alert\", \"id\": \"urn:oid:2.49.0.1.840.0.58f345a1bd20d933df4694e293234632c3bb3d93.001.1\", \"areaDesc\": \"Kings (Brooklyn); Southwest Suffolk; Southeast Suffolk; Southern Queens; Southern Nassau\", \"geocode\": {\"SAME\": [\"036047\", \"036103\", \"036081\", \"036059\"], \"UGC\": [\"NYZ075\", \"NYZ080\", \"NYZ081\", \"NYZ178\", \"NYZ179\"]}, \"affectedZones\": [\"https://api.weather.gov/zones/forecast/NYZ075\", \"https://api.weather.gov/zones/forecast/NYZ080\", \"https://api.weather.gov/zones/forecast/NYZ081\", \"https://api.weather.gov/zones/forecast/NYZ178\", \"https://api.weather.gov/zones/forecast/NYZ179\"], \"references\": [], \"sent\": \"2026-06-05T14:58:00-04:00\", \"effective\": \"2026-06-05T14:58:00-04:00\", \"onset\": \"2026-06-06T06:00:00-04:00\", \"expires\": \"2026-06-06T05:00:00-04:00\", \"ends\": \"2026-06-06T21:00:00-04:00\", \"status\": \"Actual\", \"messageType\": \"Alert\", \"category\": \"Met\", \"severity\": \"Moderate\", \"certainty\": \"Likely\", \"urgency\": \"Expected\", \"event\": \"Rip Current Statement\", \"sender\": \"w-nws.webmaster@noaa.gov\", \"senderName\": \"NWS Upton NY\", \"headline\": \"Rip Current Statement issued June 5 at 2:58PM EDT until June 6 at 9:00PM EDT by NWS Upton NY\", \"description\": \"* WHAT...Dangerous rip currents expected.\\n\\n* WHERE...Kings (Brooklyn), Southwest Suffolk, Southeast Suffolk,\\nSouthern Queens and Southern Nassau Counties along the ocean\\nbeaches.\\n\\n* WHEN...From Saturday morning through Saturday evening.\\n\\n* IMPACTS...Life-threatening rip currents are likely for all\\npeople entering the surf zone. Anyone visiting the beaches\\nshould stay out of the surf. Rip currents can sweep even the\\nbest swimmers away from shore into deeper water.\", \"instruction\": \"If you enter the surf zone, always have a flotation device with\\nyou and swim near a lifeguard. If caught in a rip current, relax\\nand float, and do not swim against the current. If able, swim in\\na direction following the shoreline. If unable to escape, face\\nthe shore and yell or wave for help.\", \"response\": \"Avoid\", \"note\": null, \"parameters\": {\"AWIPSidentifier\": [\"CFWOKX\"], \"WMOidentifier\": [\"WHUS41 KOKX 051858\"], \"NWSheadline\": [\"HIGH RIP CURRENT RISK IN EFFECT FROM SATURDAY MORNING THROUGH SATURDAY EVENING\"], \"BLOCKCHANNEL\": [\"EAS\", \"NWEM\", \"CMAS\"], \"VTEC\": [\"/O.NEW.KOKX.RP.S.0002.260606T1000Z-260607T0100Z/\"], \"eventEndingTime\": [\"2026-06-06T21:00:00-04:00\"]}, \"scope\": \"Public\", \"code\": \"IPAWSv1.0\", \"language\": \"en-US\", \"web\": \"http://www.weather.gov\", \"eventCode\": {\"SAME\": [\"NWS\"], \"NationalWeatherService\": [\"RPS\"]}}}, {\"id\": \"https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.091c1f699d2233c4b1a1a081c263f25762ca7682.003.1\", \"type\": \"Feature\", \"geometry\": null, \"properties\": {\"@id\": \"https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.091c1f699d2233c4b1a1a081c263f25762ca7682.003.1\", \"@type\": \"wx:Alert\", \"id\": \"urn:oid:2.49.0.1.840.0.091c1f699d2233c4b1a1a081c263f25762ca7682.003.1\", \"areaDesc\": \"Rockland; Northern Westchester; Southern Westchester; New York (Manhattan); Bronx; Richmond (Staten Is.); Kings (Brooklyn); Northwest Suffolk; Northeast Suffolk; Southwest Suffolk; Southeast Suffolk; Northern Queens; Northern Nassau; Southern Queens; Southern Nassau\", \"geocode\": {\"SAME\": [\"036087\", \"036119\", \"036061\", \"036005\", \"036085\", \"036047\", \"036103\", \"036081\", \"036059\"], \"UGC\": [\"NYZ069\", \"NYZ070\", \"NYZ071\", \"NYZ072\", \"NYZ073\", \"NYZ074\", \"NYZ075\", \"NYZ078\", \"NYZ079\", \"NYZ080\", \"NYZ081\", \"NYZ176\", \"NYZ177\", \"NYZ178\", \"NYZ179\"]}, \"affectedZones\": [\"https://api.weather.gov/zones/forecast/NYZ069\", \"https://api.weather.gov/zones/forecast/NYZ070\", \"https://api.weather.gov/zones/forecast/NYZ071\", \"https://api.weather.gov/zones/forecast/NYZ072\", \"https://api.weather.gov/zones/forecast/NYZ073\", \"https://api.weather.gov/zones/forecast/NYZ074\", \"https://api.weather.gov/zones/forecast/NYZ075\", \"https://api.weather.gov/zones/forecast/NYZ078\", \"https://api.weather.gov/zones/forecast/NYZ079\", \"https://api.weather.gov/zones/forecast/NYZ080\", \"https://api.weather.gov/zones/forecast/NYZ081\", \"https://api.weather.gov/zones/forecast/NYZ176\", \"https://api.weather.gov/zones/forecast/NYZ177\", \"https://api.weather.gov/zones/forecast/NYZ178\", \"https://api.weather.gov/zones/forecast/NYZ179\"], \"references\": [], \"sent\": \"2026-06-05T03:42:00-04:00\", \"effective\": \"2026-06-05T03:42:00-04:00\", \"onset\": \"2026-06-05T03:42:00-04:00\", \"expires\": \"2026-06-05T23:00:00-04:00\", \"ends\": null, \"status\": \"Actual\", \"messageType\": \"Alert\", \"category\": \"Met\", \"severity\": \"Unknown\", \"certainty\": \"Unknown\", \"urgency\": \"Unknown\", \"event\": \"Air Quality Alert\", \"sender\": \"w-nws.webmaster@noaa.gov\", \"senderName\": \"NWS Upton NY\", \"headline\": \"Air Quality Alert issued June 5 at 3:42AM EDT by NWS Upton NY\", \"description\": \"The New York State Department of Environmental Conservation has\\nissued an Air Quality Health Advisory for the following counties:\\n\\nNew York, Bronx, Kings, Queens, Richmond, Nassau, Suffolk,\\nWestchester, Rockland.\\n\\nfrom 11 AM to 11 PM EDT Friday.\\n\\nAir quality levels in outdoor air are predicted to be greater than\\nan Air Quality Index value of 100 for the pollutant of Ground Level\\nOzone. The Air Quality Index, or AQI, was created as an easy way to\\ncorrelate levels of different pollutants to one scale. The higher\\nthe AQI value, the greater the health concern.\\n\\nWhen pollution levels are elevated, the New York State Department of\\nHealth recommends that individuals consider limiting strenuous\\noutdoor physical activity to reduce the risk of adverse health\\neffects. People who may be especially sensitive to the effects of\\nelevated levels of pollutants include the very young, and those with\\npreexisting respiratory problems such as asthma or heart disease.\\nThose with symptoms should consider consulting their personal\\nphysician.\\n\\nFor additional information, please visit the New York State\\nDepartment of Environmental Conservation website at,\\nhttps://on.ny.gov/nyaqi, or call the Air Quality Hotline at\\n1 800 5 3 5, 1 3 4 5.\", \"instruction\": null, \"response\": \"Monitor\", \"note\": \"Non-Weather Emergency Message. Not sent to IPAWS.\", \"parameters\": {\"AWIPSidentifier\": [\"AQAOKX\"], \"WMOidentifier\": [\"AEUS71 KOKX 050742\"], \"NWSheadline\": [\"AIR QUALITY ALERT IN EFFECT FROM 11 AM THIS MORNING TO 11 PM EDT THIS EVENING\"], \"BLOCKCHANNEL\": [\"EAS\", \"NWEM\", \"CMAS\"]}, \"scope\": \"Public\", \"code\": \"IPAWSv1.0\", \"language\": \"en-US\", \"web\": \"http://www.weather.gov\", \"eventCode\": {\"SAME\": [\"NWS\"], \"NationalWeatherService\": [\"AQA\"]}}}, {\"id\": \"https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cb7ab9e2dc034740184b20c5e09a62ee10d52204.003.1\", \"type\": \"Feature\", \"geometry\": null, \"properties\": {\"@id\": \"https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cb7ab9e2dc034740184b20c5e09a62ee10d52204.003.1\", \"@type\": \"wx:Alert\", \"id\": \"urn:oid:2.49.0.1.840.0.cb7ab9e2dc034740184b20c5e09a62ee10d52204.003.1\", \"areaDesc\": \"Rockland; Northern Westchester; Southern Westchester; New York (Manhattan); Bronx; Richmond (Staten Is.); Kings (Brooklyn); Northwest Suffolk; Northeast Suffolk; Southwest Suffolk; Southeast Suffolk; Northern Queens; Northern Nassau; Southern Queens; Southern Nassau\", \"geocode\": {\"SAME\": [\"036087\", \"036119\", \"036061\", \"036005\", \"036085\", \"036047\", \"036103\", \"036081\", \"036059\"], \"UGC\": [\"NYZ069\", \"NYZ070\", \"NYZ071\", \"NYZ072\", \"NYZ073\", \"NYZ074\", \"NYZ075\", \"NYZ078\", \"NYZ079\", \"NYZ080\", \"NYZ081\", \"NYZ176\", \"NYZ177\", \"NYZ178\", \"NYZ179\"]}, \"affectedZones\": [\"https://api.weather.gov/zones/forecast/NYZ069\", \"https://api.weather.gov/zones/forecast/NYZ070\", \"https://api.weather.gov/zones/forecast/NYZ071\", \"https://api.weather.gov/zones/forecast/NYZ072\", \"https://api.weather.gov/zones/forecast/NYZ073\", \"https://api.weather.gov/zones/forecast/NYZ074\", \"https://api.weather.gov/zones/forecast/NYZ075\", \"https://api.weather.gov/zones/forecast/NYZ078\", \"https://api.weather.gov/zones/forecast/NYZ079\", \"https://api.weather.gov/zones/forecast/NYZ080\", \"https://api.weather.gov/zones/forecast/NYZ081\", \"https://api.weather.gov/zones/forecast/NYZ176\", \"https://api.weather.gov/zones/forecast/NYZ177\", \"https://api.weather.gov/zones/forecast/NYZ178\", \"https://api.weather.gov/zones/forecast/NYZ179\"], \"references\": [], \"sent\": \"2026-06-04T15:15:00-04:00\", \"effective\": \"2026-06-04T15:15:00-04:00\", \"onset\": \"2026-06-04T15:15:00-04:00\", \"expires\": \"2026-06-05T23:00:00-04:00\", \"ends\": null, \"status\": \"Actual\", \"messageType\": \"Alert\", \"category\": \"Met\", \"severity\": \"Unknown\", \"certainty\": \"Unknown\", \"urgency\": \"Unknown\", \"event\": \"Air Quality Alert\", \"sender\": \"w-nws.webmaster@noaa.gov\", \"senderName\": \"NWS Upton NY\", \"headline\": \"Air Quality Alert issued June 4 at 3:15PM EDT by NWS Upton NY\", \"description\": \"The New York State Department of Environmental Conservation has\\nissued an Air Quality Health Advisory for the following counties:\\n\\nNew York, Bronx, Kings, Queens, Richmond, Nassau, Suffolk,\\nWestchester, Rockland.\\n\\nfrom 11 AM to 11 PM EDT Friday.\\n\\nAir quality levels in outdoor air are predicted to be greater than\\nan Air Quality Index value of 100 for the pollutant of Ground Level\\nOzone. The Air Quality Index, or AQI, was created as an easy way to\\ncorrelate levels of different pollutants to one scale. The higher\\nthe AQI value, the greater the health concern.\\n\\nWhen pollution levels are elevated, the New York State Department of\\nHealth recommends that individuals consider limiting strenuous\\noutdoor physical activity to reduce the risk of adverse health\\neffects. People who may be especially sensitive to the effects of\\nelevated levels of pollutants include the very young, and those with\\npreexisting respiratory problems such as asthma or heart disease.\\nThose with symptoms should consider consulting their personal\\nphysician.\\n\\nFor additional information, please visit the New York State\\nDepartment of Environmental Conservation website at,\\nhttps://on.ny.gov/nyaqi, or call the Air Quality Hotline at\\n1 800 5 3 5, 1 3 4 5.\", \"instruction\": null, \"response\": \"Monitor\", \"note\": \"Non-Weather Emergency Message. Not sent to IPAWS.\", \"parameters\": {\"AWIPSidentifier\": [\"AQAOKX\"], \"WMOidentifier\": [\"AEUS71 KOKX 041915\"], \"NWSheadline\": [\"AIR QUALITY ALERT IN EFFECT FROM 11 AM TO 11 PM EDT FRIDAY\"], \"BLOCKCHANNEL\": [\"EAS\", \"NWEM\", \"CMAS\"]}, \"scope\": \"Public\", \"code\": \"IPAWSv1.0\", \"language\": \"en-US\", \"web\": \"http://www.weather.gov\", \"eventCode\": {\"SAME\": [\"NWS\"], \"NationalWeatherService\": [\"AQA\"]}}}], \"title\": \"Current watches, warnings, and advisories for New York\", \"updated\": \"2026-06-05T23:51:01+00:00\"}"
+                          }
+                        },
+                        "inlineData": null,
+                        "text": null,
+                        "thought": null,
+                        "thoughtSignature": null,
+                        "videoMetadata": null,
+                        "toolCall": null,
+                        "toolResponse": null,
+                        "partMetadata": null
+                      }
+                    ],
+                    "role": "user"
+                  }
+                ],
+                "tools": [
+                  {
+                    "retrieval": null,
+                    "computerUse": null,
+                    "fileSearch": null,
+                    "googleSearch": null,
+                    "googleMaps": null,
+                    "codeExecution": null,
+                    "enterpriseWebSearch": null,
+                    "functionDeclarations": [
+                      {
+                        "description": "Get weather alerts for a US state.\n\nArgs:\n    request: The request object containing:\n        - state: Two-letter US state code (e.g. CA, NY)",
+                        "name": "get_weather_alerts",
+                        "parameters": {
+                          "additionalProperties": null,
+                          "defs": null,
+                          "ref": null,
+                          "anyOf": null,
+                          "default": null,
+                          "description": null,
+                          "enum": null,
+                          "example": null,
+                          "format": null,
+                          "items": null,
+                          "maxItems": null,
+                          "maxLength": null,
+                          "maxProperties": null,
+                          "maximum": null,
+                          "minItems": null,
+                          "minLength": null,
+                          "minProperties": null,
+                          "minimum": null,
+                          "nullable": null,
+                          "pattern": null,
+                          "properties": {
+                            "request": {
+                              "additionalProperties": null,
+                              "defs": null,
+                              "ref": null,
+                              "anyOf": null,
+                              "default": null,
+                              "description": null,
+                              "enum": null,
+                              "example": null,
+                              "format": null,
+                              "items": null,
+                              "maxItems": null,
+                              "maxLength": null,
+                              "maxProperties": null,
+                              "maximum": null,
+                              "minItems": null,
+                              "minLength": null,
+                              "minProperties": null,
+                              "minimum": null,
+                              "nullable": null,
+                              "pattern": null,
+                              "properties": {
+                                "state": {
+                                  "additionalProperties": null,
+                                  "defs": null,
+                                  "ref": null,
+                                  "anyOf": null,
+                                  "default": null,
+                                  "description": null,
+                                  "enum": null,
+                                  "example": null,
+                                  "format": null,
+                                  "items": null,
+                                  "maxItems": null,
+                                  "maxLength": null,
+                                  "maxProperties": null,
+                                  "maximum": null,
+                                  "minItems": null,
+                                  "minLength": null,
+                                  "minProperties": null,
+                                  "minimum": null,
+                                  "nullable": null,
+                                  "pattern": null,
+                                  "properties": null,
+                                  "propertyOrdering": null,
+                                  "required": null,
+                                  "title": null,
+                                  "type": "STRING"
+                                }
+                              },
+                              "propertyOrdering": null,
+                              "required": [
+                                "state"
+                              ],
+                              "title": null,
+                              "type": "OBJECT"
+                            }
+                          },
+                          "propertyOrdering": null,
+                          "required": [
+                            "request"
+                          ],
+                          "title": null,
+                          "type": "OBJECT"
+                        },
+                        "parametersJsonSchema": null,
+                        "response": null,
+                        "responseJsonSchema": null,
+                        "behavior": null
+                      },
+                      {
+                        "description": "Get the location information for an IP address including city, state, and country.\n\nArgs:\n    request: The request object containing:\n        - ipaddress: An IP address to look up",
+                        "name": "get_location_info",
+                        "parameters": {
+                          "additionalProperties": null,
+                          "defs": null,
+                          "ref": null,
+                          "anyOf": null,
+                          "default": null,
+                          "description": null,
+                          "enum": null,
+                          "example": null,
+                          "format": null,
+                          "items": null,
+                          "maxItems": null,
+                          "maxLength": null,
+                          "maxProperties": null,
+                          "maximum": null,
+                          "minItems": null,
+                          "minLength": null,
+                          "minProperties": null,
+                          "minimum": null,
+                          "nullable": null,
+                          "pattern": null,
+                          "properties": {
+                            "request": {
+                              "additionalProperties": null,
+                              "defs": null,
+                              "ref": null,
+                              "anyOf": null,
+                              "default": null,
+                              "description": null,
+                              "enum": null,
+                              "example": null,
+                              "format": null,
+                              "items": null,
+                              "maxItems": null,
+                              "maxLength": null,
+                              "maxProperties": null,
+                              "maximum": null,
+                              "minItems": null,
+                              "minLength": null,
+                              "minProperties": null,
+                              "minimum": null,
+                              "nullable": null,
+                              "pattern": null,
+                              "properties": {
+                                "ipaddress": {
+                                  "additionalProperties": null,
+                                  "defs": null,
+                                  "ref": null,
+                                  "anyOf": null,
+                                  "default": null,
+                                  "description": null,
+                                  "enum": null,
+                                  "example": null,
+                                  "format": null,
+                                  "items": null,
+                                  "maxItems": null,
+                                  "maxLength": null,
+                                  "maxProperties": null,
+                                  "maximum": null,
+                                  "minItems": null,
+                                  "minLength": null,
+                                  "minProperties": null,
+                                  "minimum": null,
+                                  "nullable": null,
+                                  "pattern": null,
+                                  "properties": null,
+                                  "propertyOrdering": null,
+                                  "required": null,
+                                  "title": null,
+                                  "type": "STRING"
+                                }
+                              },
+                              "propertyOrdering": null,
+                              "required": [
+                                "ipaddress"
+                              ],
+                              "title": null,
+                              "type": "OBJECT"
+                            }
+                          },
+                          "propertyOrdering": null,
+                          "required": [
+                            "request"
+                          ],
+                          "title": null,
+                          "type": "OBJECT"
+                        },
+                        "parametersJsonSchema": null,
+                        "response": null,
+                        "responseJsonSchema": null,
+                        "behavior": null
+                      },
+                      {
+                        "description": "Get the public IP address of the current machine.",
+                        "name": "get_ip_address",
+                        "parameters": null,
+                        "parametersJsonSchema": null,
+                        "response": null,
+                        "responseJsonSchema": null,
+                        "behavior": null
+                      }
+                    ],
+                    "googleSearchRetrieval": null,
+                    "parallelAiSearch": null,
+                    "urlContext": null,
+                    "mcpServers": null
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "scheduleToCloseTimeout": "0s",
+        "scheduleToStartTimeout": "0s",
+        "startToCloseTimeout": "60s",
+        "heartbeatTimeout": "0s",
+        "workflowTaskCompletedEventId": "16",
+        "retryPolicy": {
+          "initialInterval": "1s",
+          "backoffCoefficient": 2,
+          "maximumInterval": "100s"
+        },
+        "useWorkflowBuildId": true,
+        "priority": {}
+      }
+    },
+    {
+      "eventId": "18",
+      "eventTime": "2026-06-05T23:51:47.907114Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_STARTED",
+      "taskId": "1048766",
+      "activityTaskStartedEventAttributes": {
+        "scheduledEventId": "17",
+        "identity": "34735@pN-mac-0074",
+        "requestId": "c5dc8a12-ebd7-479c-a42e-5f08b6b03b24",
+        "attempt": 1,
+        "workerVersion": {
+          "buildId": "c24a6f1b957a87d5a0ccb2a0e0d209a4"
+        }
+      }
+    },
+    {
+      "eventId": "19",
+      "eventTime": "2026-06-05T23:51:52.615724Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_COMPLETED",
+      "taskId": "1048767",
+      "activityTaskCompletedEventAttributes": {
+        "result": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "json/plain"
+              },
+              "data": {
+                "text": "Yes, there are currently weather and environmental alerts active for parts of New York:\n\n1. **Air Quality Alert**\n   * **Affected Areas:** New York (Manhattan), Bronx, Kings (Brooklyn), Queens, Richmond (Staten Island), Nassau, Suffolk, Westchester, and Rockland counties.\n   * **Timing:** In effect until 11:00 PM EDT this evening, and again from 11:00 AM to 11:00 PM EDT on Saturday.\n   * **Details:** Ground-level ozone levels are expected to exceed an Air Quality Index (AQI) value of 100. It is recommended to limit strenuous outdoor activity, especially for sensitive groups (such as the very young, elderly, and those with respiratory issues).\n\n2. **Rip Current Statement**\n   * **Affected Areas:** Kings (Brooklyn), Southwest Suffolk, Southeast Suffolk, Southern Queens, and Southern Nassau counties along ocean beaches.\n   * **Timing:** From Saturday morning through Saturday evening.\n   * **Details:** Dangerous, life-threatening rip currents are expected. Beachgoers are advised to stay out of the surf.",
+                "function_calls": [],
+                "raw_parts": [
+                  {
+                    "mediaResolution": null,
+                    "codeExecutionResult": null,
+                    "executableCode": null,
+                    "fileData": null,
+                    "functionCall": null,
+                    "functionResponse": null,
+                    "inlineData": null,
+                    "text": "Yes, there are currently weather and environmental alerts active for parts of New York:\n\n1. **Air Quality Alert**\n   * **Affected Areas:** New York (Manhattan), Bronx, Kings (Brooklyn), Queens, Richmond (Staten Island), Nassau, Suffolk, Westchester, and Rockland counties.\n   * **Timing:** In effect until 11:00 PM EDT this evening, and again from 11:00 AM to 11:00 PM EDT on Saturday.\n   * **Details:** Ground-level ozone levels are expected to exceed an Air Quality Index (AQI) value of 100. It is recommended to limit strenuous outdoor activity, especially for sensitive groups (such as the very young, elderly, and those with respiratory issues).\n\n2. **Rip Current Statement**\n   * **Affected Areas:** Kings (Brooklyn), Southwest Suffolk, Southeast Suffolk, Southern Queens, and Southern Nassau counties along ocean beaches.\n   * **Timing:** From Saturday morning through Saturday evening.\n   * **Details:** Dangerous, life-threatening rip currents are expected. Beachgoers are advised to stay out of the surf.",
+                    "thought": null,
+                    "thoughtSignature": "EssGCsgGAQw51scs-Jor68UmEwgyJEGXfASBoWatCJHd35dsnJHTpvnMK1XfOf2UZmmxhTv6pv-eVav2ZyqlboxUNBrbF_MqfDpFWkLlicxglKHj6d-nDTQ-BZHlfI2icyBSibnkizF6YIOfGhQ5kckHl_hRJF5d5hnFMeEtfLQuV2vdI-4IyIhcHgexSOLHGQ_coNoZjHW5jlwFacLdHSGh3-Fr8RdkcLfE6th6QeENjnTTvfIhnjnnB82pa8weRDtbaYKnyobwNgDBezG6w0jAcUCR2Yh7nXIXLaXjkaCNi9roiGBXsCQN8foscvjxLwjF--CNApVyxy6Rfs8QqewUKn2vEZvwmJbOKsHtaXOPdV4Dh1KnZaRUVwqzgy8IrnkWIUYRCXBmfvija_6yHcRlQVEZsCeTNwpQ4krbrCMBnW6rCwuwx9IXj6ihdVrBLCAYstIta184ZIiZFH_LLWIC35BI7oVVCmHju3triqgIZtvxLl3GCQavN8nx47zayszMYkExGidSI79mwu7jVGzKXswr92hlGcjxN85VsIOcXj63xMmANNEhvH-GfCFEr6C-J87uq7nZvXAtgmQRD0u_viGBK8w-OLaIC3KpH5OqFAL-_5LpLPXpF1uHpfl-NzGtF6WSCQEZp4kRWXmksaTSeRPvAh-GyKw2A3KQoqJeKNeiwe1hoaLsu_vRU4zcLBYQ5_VJCszrufssKaQbb1MG_GRAmJeJs1FLNiD-RsElZVX9QM8bMIUSeooqn7c1BCqDkRxJmaei74cW1xVUTlihaBLugAZUL7DgL226CQwNanpODHZ47msGTeVLxOOqv_mZmNYdhRncpx4B8WhMdvY5j1T1kapbNPonhObzHfFkaPuBUtxObuo8gD0ds8tJTl23rxczvLf56lJsfss_uhUu_p9a0ir_ULERvloUXh5nnOe5UTMgsbT4nh6R20En8VSqUBqGnJDxeRg5szOCPRIPj8skivZYlsZ7eAXN7G_vTON4dc7yO0DiJp7uRdiCA3ZkzMhR97sfhaTN9jdxqF4BRw-hAz_-brHf7XI2oFxkWorq5qoABVAToZPwaI9gVt-OwZaVC1WDieDFC2fIZJH5e-bsbVoZHRnQFw-B",
+                    "videoMetadata": null,
+                    "toolCall": null,
+                    "toolResponse": null,
+                    "partMetadata": null
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "scheduledEventId": "17",
+        "startedEventId": "18",
+        "identity": "34735@pN-mac-0074"
+      }
+    },
+    {
+      "eventId": "20",
+      "eventTime": "2026-06-05T23:51:52.615732Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1048768",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "34735@pN-mac-0074-3ad2a51642a24fffa749602ecd8885bb",
+          "kind": "TASK_QUEUE_KIND_STICKY",
+          "normalName": "gemini-agent-python-task-queue"
+        },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "21",
+      "eventTime": "2026-06-05T23:51:52.616676Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1048772",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "20",
+        "identity": "34735@pN-mac-0074",
+        "requestId": "f36622cf-cb0d-4505-b757-598f47201f1d",
+        "historySizeBytes": "49502",
+        "workerVersion": {
+          "buildId": "c24a6f1b957a87d5a0ccb2a0e0d209a4"
+        }
+      }
+    },
+    {
+      "eventId": "22",
+      "eventTime": "2026-06-05T23:51:52.619869Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1048776",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "20",
+        "startedEventId": "21",
+        "identity": "34735@pN-mac-0074",
+        "workerVersion": {
+          "buildId": "c24a6f1b957a87d5a0ccb2a0e0d209a4"
+        },
+        "sdkMetadata": {},
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "23",
+      "eventTime": "2026-06-05T23:51:52.619890Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_COMPLETED",
+      "taskId": "1048777",
+      "workflowExecutionCompletedEventAttributes": {
+        "result": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "json/plain"
+              },
+              "data": "Yes, there are currently weather and environmental alerts active for parts of New York:\n\n1. **Air Quality Alert**\n   * **Affected Areas:** New York (Manhattan), Bronx, Kings (Brooklyn), Queens, Richmond (Staten Island), Nassau, Suffolk, Westchester, and Rockland counties.\n   * **Timing:** In effect until 11:00 PM EDT this evening, and again from 11:00 AM to 11:00 PM EDT on Saturday.\n   * **Details:** Ground-level ozone levels are expected to exceed an Air Quality Index (AQI) value of 100. It is recommended to limit strenuous outdoor activity, especially for sensitive groups (such as the very young, elderly, and those with respiratory issues).\n\n2. **Rip Current Statement**\n   * **Affected Areas:** Kings (Brooklyn), Southwest Suffolk, Southeast Suffolk, Southern Queens, and Southern Nassau counties along ocean beaches.\n   * **Timing:** From Saturday morning through Saturday evening.\n   * **Details:** Dangerous, life-threatening rip currents are expected. Beachgoers are advised to stay out of the surf."
+            }
+          ]
+        },
+        "workflowTaskCompletedEventId": "22"
+      }
+    }
+  ]
+}
